@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://convert.ia/schemas/source-inventory.schema.json",
+  "title": "convert.ia — Source inventory",
+  "type": "object",
+  "required": ["system", "surveyed_at", "objects"],
+  "properties": {
+    "system": { "type": "string" },
+    "surveyed_at": { "type": "string", "format": "date-time" },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "type"],
+        "properties": {
+          "id": { "type": "string", "description": "e.g.: OBJ-0001" },
+          "name": { "type": "string", "description": "e.g.: object name in the GeneXus KB" },
+          "type": { "type": "string", "description": "e.g.: transaction, procedure, webpanel, business component" },
+          "tables": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "names of tables touched by this object, according to the code. Physical detail (columns, FKs, triggers, conventions) lives in the database snapshot (optional/exception) — see ./db-snapshot.schema.json — matched by this same name"
+          },
+          "called_by": { "type": "array", "items": { "type": "string" }, "description": "ids of other objects" },
+          "calls": { "type": "array", "items": { "type": "string" } },
+          "trigger": { "type": "string", "enum": ["screen", "job", "event", "unknown"] },
+          "controls": {
+            "type": "array",
+            "description": "Controls/attributes of the object with the source's Description/Caption (option C). Source rules; never invent description. Technical name + description required; control_type and source_ref optional.",
+            "items": {
+              "type": "object",
+              "required": ["name", "description"],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Technical name of the control/attribute in the source (e.g.: OrdCustomerId, btnSave)"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "GeneXus Description or Caption (or equivalent in the stack) — literal text from the source; never invent"
+                },
+                "control_type": {
+                  "type": "string",
+                  "description": "Optional: edit, combo, checkbox, button, grid, grid_column, etc."
+                },
+                "source_ref": {
+                  "type": "string",
+                  "description": "Optional: reference to the point in the source (event, rule, property) from which the description was read"
+                }
+              }
+            }
+          },
+          "extracted_rules": {
+            "type": "array",
+            "description": "business rules identified when reading the source; the id (BR-xxxx) is stable and is the same one cited in the cross-reference matrix and in the specs' frontmatter",
+            "items": {
+              "type": "object",
+              "required": ["id", "description"],
+              "properties": {
+                "id": { "type": "string", "description": "e.g.: BR-01 — unique within the inventory" },
+                "description": { "type": "string", "description": "one sentence, extracted from the source" },
+                "source_ref": { "type": "string", "description": "reference to the point in the source (event, rule, line) from which the rule was extracted" },
+                "assessment": {
+                  "type": "string",
+                  "enum": ["confirmed", "doubtful", "suspected_dead_code"],
+                  "description": "Optional (implicit default: confirmed). Only `confirmed` goes into section 6 of the spec and becomes a test; `doubtful` and `suspected_dead_code` go into the pending validations (section 6.1), validated in batch per sprint/module. Suspected dead code is not triage `discard`. Criteria: ../genexus-notes.md, KB × generated code section."
+                },
+                "generated_code_confirmation": {
+                  "type": "string",
+                  "description": "Optional — stacks with a generator (GeneXus): file and method of the environment's generated code that confirm the behavior (e.g.: `aneworder.cs`, method `E12...`), or \"not needed\" when the KB was enough. A reference, never the copied code."
+                },
+                "confidence": {
+                  "$ref": "./decisions.schema.json#/$defs/base",
+                  "description": "Optional: how reliable the extraction of this rule from the source was. Low confidence does not become a \"probable\" rule in the spec — it goes back to the source, which is the truth (principle 1 of AGENTS.md). Serves to order what the human reviews first in refinement."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

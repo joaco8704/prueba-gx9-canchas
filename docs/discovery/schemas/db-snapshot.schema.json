@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "convert.ia — Database snapshot",
+  "description": "Real physical schema of the legacy database, obtained by introspection (catalog views / INFORMATION_SCHEMA / exported DDL), not by reading code. Complements the source inventory: source-inventory.objects[].tables[] references by name; this snapshot is the source of detail (columns, types, defaults, FKs, triggers, observed conventions) for those same tables.",
+  "type": "object",
+  "required": ["system", "captured_at", "environment", "tables"],
+  "properties": {
+    "system": { "type": "string" },
+    "captured_at": { "type": "string", "format": "date-time" },
+    "environment": {
+      "type": "object",
+      "required": ["name", "identity_evidence", "engine"],
+      "properties": {
+        "name": { "type": "string", "description": "e.g.: staging, snapshot-2026-08" },
+        "identity_evidence": {
+          "type": "string",
+          "description": "how it was confirmed that this is not the production database (logical name of the server/instance, metadata from the DBMS itself, human confirmation) — never just the connection string. See principle 6 of AGENTS.md."
+        },
+        "engine": { "type": "string", "description": "e.g.: SQL Server 2019, Oracle 19c, PostgreSQL 14, MySQL 8, DB2" },
+        "capture_method": {
+          "type": "string",
+          "description": "e.g.: query to catalog views / INFORMATION_SCHEMA (read-only), DDL export, tool X — always read, never write"
+        }
+      }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "columns"],
+        "properties": {
+          "name": { "type": "string", "description": "matches source-inventory.objects[].tables[] by name" },
+          "db_schema": { "type": "string", "description": "physical schema/owner in the database (e.g.: dbo) — not to be confused with this JSON schema" },
+          "approx_rows": { "type": "integer", "description": "approximate row count — volume/risk signal for sizing, not accounting precision" },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "type", "nullable"],
+              "properties": {
+                "name": { "type": "string" },
+                "type": { "type": "string", "description": "physical type in the database, e.g.: varchar(50), numeric(10,2), char(1)" },
+                "nullable": { "type": "boolean" },
+                "default": {
+                  "type": "string",
+                  "description": "physical default value, if any — e.g.: '', '0', '19000101'. The legacy convention of using a minimum/empty value instead of NULL (principle 2 of AGENTS.md) shows up here, it is not inferred"
+                },
+                "primary_key": { "type": "boolean", "default": false },
+                "notes": { "type": "string", "description": "e.g.: 'used as a flag despite the char(1) type', 'not used in any object found in the inventory'" }
+              }
+            }
+          },
+          "foreign_keys": {
+            "type": "array",
+            "description": "Physical FKs (constraint in the database). The absence of a physical FK is not an error — legacy often guarantees integrity only in the application (principle 2); record 'enforced_in_db: false' for what is observed as a convention, not a constraint.",
+            "items": {
+              "type": "object",
+              "required": ["columns", "referenced_table"],
+              "properties": {
+                "constraint_name": { "type": "string" },
+                "columns": { "type": "array", "items": { "type": "string" } },
+                "referenced_table": { "type": "string" },
+                "referenced_columns": { "type": "array", "items": { "type": "string" } },
+                "enforced_in_db": {
+                  "type": "boolean",
+                  "description": "true = a physical constraint exists; false = relation observed (column name, usage in code) but without a constraint — never invent, only mark false when no constraint was found"
+                }
+              }
+            }
+          },
+          "indexes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "columns"],
+              "properties": {
+                "name": { "type": "string" },
+                "columns": { "type": "array", "items": { "type": "string" } },
+                "unique": { "type": "boolean", "default": false }
+              }
+            }
+          },
+          "triggers": {
+            "type": "array",
+            "description": "physical triggers on the table. Check before writing to it from the new system during coexistence — principle 2 of AGENTS.md ('check whether there are legacy programs that also write to it').",
+            "items": {
+              "type": "object",
+              "required": ["name", "event"],
+              "properties": {
+                "name": { "type": "string" },
+                "event": { "type": "string", "enum": ["insert", "update", "delete", "insert_update", "other"] },
+                "summary": { "type": "string", "description": "what the trigger does, in one sentence — read from the body, never invented" }
+              }
+            }
+          },
+          "observed_conventions": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "free notes about physical conventions found in this table (e.g.: 'DLVDATE uses 1900-01-01 as the \"empty\" value', 'CUSTSTATUS char(1) with A/I, no check constraint'). Feeds section 7 of the spec ('Inherited conventions')."
+          }
+        }
+      }
+    },
+    "db_objects": {
+      "type": "array",
+      "description": "optional — views, stored procedures or functions that live in the database itself (distinct from the source inventory objects, which come from reading application code)",
+      "items": {
+        "type": "object",
+        "required": ["name", "type"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string", "enum": ["view", "procedure", "function", "other"] },
+          "referenced_tables": { "type": "array", "items": { "type": "string" } },
+          "summary": { "type": "string", "description": "one sentence about what the object does — read from the definition, never invented" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "convert.ia — Sprint item (lightweight tracker mirror)",
+  "description": "Optional local mirror of an item opened in GitHub Issues or Jira. The source of truth is always the tracker — see docs/sprints/README.md, principle 'from here on, the tracker rules'.",
+  "type": "object",
+  "required": ["spec_id", "tool", "execution_status"],
+  "properties": {
+    "spec_id": { "type": "string", "description": "e.g.: CONV-0001, same id as the spec frontmatter" },
+    "tool": { "type": "string", "enum": ["github-issues", "jira"] },
+    "external_ref": {
+      "type": "object",
+      "description": "link to the real item in the tracker",
+      "properties": {
+        "number": { "type": "string", "description": "e.g.: #142 (GitHub) or PROJ-142 (Jira)" },
+        "url": { "type": "string" }
+      }
+    },
+    "sprint": { "type": "string", "description": "Milestone (GitHub) or Sprint name (Jira)" },
+    "execution_status": {
+      "type": "string",
+      "enum": ["to-do", "in-dev", "in-review", "in-qa", "done", "blocked"],
+      "description": "mirror of the tracker state at the time of `updated_at` — not updated automatically"
+    },
+    "labels": { "type": "array", "items": { "type": "string" } },
+    "updated_at": { "type": "string", "format": "date-time", "description": "when this mirror was last manually synchronized with the tracker" }
+  }
+}

@@ -1,0 +1,41 @@
+# convert.ia — CI gate: blocks destructive migrations while the legacy system is alive.
+#
+# Template to copy to the target project together with AGENTS.md (principle 2: expand/contract,
+# never drop/rename while legacy is in production). When copying:
+#   1. Adjust `paths` and the diff filter to the stack's real migrations directory
+#      (this project: SQL Server scripts in backend/db/migrations/).
+#   2. The post-decommissioning escape hatch is the `legacy-decommissioned` label on the PR —
+#      applying it is an explicit human decision, never the agent's.
+name: destructive-migration-gate
+
+on:
+  pull_request:
+    paths:
+      - "backend/db/migrations/**"
+
+jobs:
+  block-destructive:
+    if: ${{ !contains(join(github.event.pull_request.labels.*.name, ','), 'legacy-decommissioned') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Look for destructive operations in the changed migrations
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          pattern='sp_rename|dropColumn|renameColumn|dropTable|renameTable|DROP[[:space:]]+(COLUMN|TABLE)|ALTER[[:space:]]+TABLE[[:space:]].*RENAME'
+
+          matches=$(git diff "$BASE_SHA" "$HEAD_SHA" -- 'backend/db/migrations/' \
+            | grep -inE "^\+.*($pattern)" || true)
+
+          if [ -n "$matches" ]; then
+            echo "$matches"
+            echo "::error::Destructive migration detected while legacy is alive. The database is shared: schema changes are additive (expand/contract) until the legacy system is formally decommissioned — see AGENTS.md, principle 2. If legacy has already been decommissioned, apply the 'legacy-decommissioned' label to the PR (human decision)."
+            exit 1
+          fi
+          echo "No destructive operations in the changed migrations."

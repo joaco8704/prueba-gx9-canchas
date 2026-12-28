@@ -1,0 +1,230 @@
+{
+  "project": "Turnos de canchas (GeneXus 9 Win) → Next.js + .NET",
+  "generated_at": "2026-12-28T13:13:15.520Z",
+  "items": [
+    {
+      "spec_id": "SETUP-0001",
+      "complexity": {
+        "screen": "low",
+        "business": "low",
+        "data": "medium"
+      },
+      "estimate_h": 38,
+      "estimate_source": "manual-adjustment",
+      "notes": "34 h dev + 4 h QA. Estimado a mano: la tabla no cubre el setup."
+    },
+    {
+      "spec_id": "CONV-0001",
+      "complexity": {
+        "screen": "medium",
+        "business": "medium",
+        "data": "medium"
+      },
+      "estimate_h": 20,
+      "estimate_source": "reference-table",
+      "notes": "14 h dev + 6 h QA. Fila medium/medium/medium de la tabla."
+    },
+    {
+      "spec_id": "CONV-0002",
+      "complexity": {
+        "screen": "medium",
+        "business": "medium",
+        "data": "medium"
+      },
+      "estimate_h": 26,
+      "estimate_source": "manual-adjustment",
+      "notes": "18 h dev + 8 h QA. Fila medium/medium/medium de la tabla, más 4+2 h por la importación CSV con vista previa, que el legado no tiene."
+    },
+    {
+      "spec_id": "CONV-0003",
+      "complexity": {
+        "screen": "high",
+        "business": "high",
+        "data": "medium"
+      },
+      "estimate_h": 39,
+      "estimate_source": "manual-adjustment",
+      "notes": "28 h dev + 11 h QA. high/high/medium no figura en la tabla: fila medium/high/medium (22+9) más el paso de pantalla medium→high (+6/+2)."
+    },
+    {
+      "spec_id": "CONV-0004",
+      "complexity": {
+        "screen": "medium",
+        "business": "medium",
+        "data": "medium"
+      },
+      "estimate_h": 20,
+      "estimate_source": "reference-table",
+      "notes": "14 h dev + 6 h QA. Fila medium/medium/medium de la tabla."
+    },
+    {
+      "spec_id": "CONV-0005",
+      "complexity": {
+        "screen": "high",
+        "business": "medium",
+        "data": "low"
+      },
+      "estimate_h": 22,
+      "estimate_source": "manual-adjustment",
+      "notes": "16 h dev + 6 h QA. high/medium/low no figura en la tabla: fila high/medium/medium (20+8) menos el paso de datos medium→low (−4/−2)."
+    },
+    {
+      "spec_id": "CONV-0006",
+      "complexity": {
+        "screen": "medium",
+        "business": "medium",
+        "data": "medium"
+      },
+      "estimate_h": 20,
+      "estimate_source": "reference-table",
+      "notes": "14 h dev + 6 h QA. Fila medium/medium/medium de la tabla."
+    },
+    {
+      "spec_id": "CONV-0007",
+      "complexity": {
+        "screen": "medium",
+        "business": "high",
+        "data": "medium"
+      },
+      "estimate_h": 31,
+      "estimate_source": "reference-table",
+      "notes": "22 h dev + 9 h QA. Fila medium/high/medium de la tabla."
+    },
+    {
+      "spec_id": "CONV-0008",
+      "complexity": {
+        "screen": "medium",
+        "business": "medium",
+        "data": "medium"
+      },
+      "estimate_h": 20,
+      "estimate_source": "reference-table",
+      "notes": "14 h dev + 6 h QA. Fila medium/medium/medium de la tabla."
+    },
+    {
+      "spec_id": "CONV-0009",
+      "complexity": {
+        "screen": "medium",
+        "business": "low",
+        "data": "low"
+      },
+      "estimate_h": 11,
+      "estimate_source": "manual-adjustment",
+      "notes": "8 h dev + 3 h QA. medium/low/low no figura en la tabla: fila low/low/low (4+2) más el paso de pantalla low→medium (+4/+1)."
+    },
+    {
+      "spec_id": "CONV-0010",
+      "complexity": {
+        "screen": "low",
+        "business": "low",
+        "data": "low"
+      },
+      "estimate_h": 6,
+      "estimate_source": "reference-table",
+      "notes": "4 h dev + 2 h QA. Fila low/low/low de la tabla."
+    },
+    {
+      "spec_id": "CONV-0011",
+      "complexity": {
+        "screen": "medium",
+        "business": "high",
+        "data": "medium"
+      },
+      "estimate_h": 31,
+      "estimate_source": "reference-table",
+      "notes": "22 h dev + 9 h QA. Fila medium/high/medium de la tabla."
+    },
+    {
+      "spec_id": "CONV-0012",
+      "complexity": {
+        "screen": "low",
+        "business": "low",
+        "data": "low"
+      },
+      "estimate_h": 6,
+      "estimate_source": "reference-table",
+      "notes": "4 h dev + 2 h QA. Fila low/low/low de la tabla."
+    },
+    {
+      "spec_id": "CONV-0013",
+      "complexity": {
+        "screen": "low",
+        "business": "medium",
+        "data": "low"
+      },
+      "estimate_h": 9,
+      "estimate_source": "reference-table",
+      "notes": "6 h dev + 3 h QA. Fila low/medium/low de la tabla."
+    },
+    {
+      "spec_id": "CONV-0014",
+      "complexity": {
+        "screen": "medium",
+        "business": "medium",
+        "data": "medium"
+      },
+      "estimate_h": 20,
+      "estimate_source": "reference-table",
+      "notes": "14 h dev + 6 h QA. Fila medium/medium/medium de la tabla."
+    },
+    {
+      "spec_id": "CONV-0015",
+      "complexity": {
+        "screen": "high",
+        "business": "medium",
+        "data": "low"
+      },
+      "estimate_h": 22,
+      "estimate_source": "manual-adjustment",
+      "notes": "16 h dev + 6 h QA. high/medium/low no figura en la tabla: fila high/medium/medium (20+8) menos el paso de datos medium→low (−4/−2)."
+    },
+    {
+      "spec_id": "CONV-0016",
+      "complexity": {
+        "screen": "low",
+        "business": "low",
+        "data": "low"
+      },
+      "estimate_h": 6,
+      "estimate_source": "reference-table",
+      "notes": "4 h dev + 2 h QA. Fila low/low/low de la tabla."
+    },
+    {
+      "spec_id": "CONV-0017",
+      "complexity": {
+        "screen": "low",
+        "business": "low",
+        "data": "low"
+      },
+      "estimate_h": 6,
+      "estimate_source": "reference-table",
+      "notes": "4 h dev + 2 h QA. Fila low/low/low de la tabla."
+    },
+    {
+      "spec_id": "CONV-0018",
+      "complexity": {
+        "screen": "medium",
+        "business": "low",
+        "data": "low"
+      },
+      "estimate_h": 11,
+      "estimate_source": "manual-adjustment",
+      "notes": "8 h dev + 3 h QA. medium/low/low no figura en la tabla: fila low/low/low (4+2) más el paso de pantalla low→medium (+4/+1)."
+    },
+    {
+      "spec_id": "PERF-0001",
+      "complexity": {
+        "screen": "low",
+        "business": "low",
+        "data": "medium"
+      },
+      "estimate_h": 12,
+      "estimate_source": "manual-adjustment",
+      "notes": "8 h dev + 4 h QA. Estimado a mano: datos de prueba, medición, scripts de índices y RCSI."
+    }
+  ],
+  "totals": {
+    "dev_hours": 272,
+    "qa_hours": 104
+  }
+}

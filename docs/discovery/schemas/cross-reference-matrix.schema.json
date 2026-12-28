@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://convert.ia/schemas/cross-reference-matrix.schema.json",
+  "title": "convert.ia — Cross-reference matrix",
+  "description": "Backlog output (stage 3 of the crawl): screen↔object links that deserve a backlog item, plus orphans on both sides. It is NOT one row per node of the transitive closure — see granularity in ../crawl-strategy.md. Machine equivalent of the Markdown table documented in the README of the discovery phase; both forms coexist (the `.md` is what the human reads during review).",
+  "type": "object",
+  "required": ["system", "cross_referenced_at", "links"],
+  "properties": {
+    "system": { "type": "string" },
+    "cross_referenced_at": { "type": "string", "format": "date-time" },
+    "confidence_threshold": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.85,
+      "description": "Below this score, the link goes to a mandatory human checkpoint before becoming a spec. Framework default: 0.85. The project may override it — and then MUST record the value here, so the review knows which cutoff was applied. A link without `score` (uncalibrated decision) is never promoted by threshold: it falls into the checkpoint all the same. The threshold orders and filters what the human looks at first; it does not replace any hard gate (see decisions.schema.json).",
+      "$comment": "Calibrate with the project history when there is enough data; 0.85 is a starting point, not a measured truth."
+    },
+    "links": {
+      "type": "array",
+      "description": "One entry per screen↔object link that deserves a backlog item.",
+      "items": {
+        "type": "object",
+        "required": ["screen", "object", "status"],
+        "properties": {
+          "screen": { "type": "string", "description": "screen catalog id, e.g.: SCR-0032" },
+          "object": { "type": "string", "description": "source inventory id, e.g.: OBJ-0014" },
+          "rules": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "BR-xxxx ids from the inventory that this link carries into section 6 of the spec"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["confirmed", "to_confirm"],
+            "description": "Rendered as `confirmed` / `to confirm` in the Markdown table. Only `confirmed` feeds the spec-generator, and even then after the granularity checkpoint."
+          },
+          "confidence": {
+            "$ref": "./decisions.schema.json#/$defs/link_confidence",
+            "description": "Confidence of the route/URL → object match. Closes the `record confidence` that the screen-crawler asks for in stage 3."
+          },
+          "granularity": {
+            "$ref": "./decisions.schema.json#/$defs/granularity",
+            "description": "Optional: result of the closure stop criterion for this link, when already evaluated. `different_surface` stops the closure and goes to the human."
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "orphan_screens": {
+      "type": "array",
+      "description": "Screens with no clear object in the inventory.",
+      "items": {
+        "type": "object",
+        "required": ["screen"],
+        "properties": {
+          "screen": { "type": "string" },
+          "hypothesis": { "type": "string", "description": "recorded hypothesis, never an invented link" },
+          "suggested_action": { "type": "string" },
+          "confidence": { "$ref": "./decisions.schema.json#/$defs/link_confidence" }
+        }
+      }
+    },
+    "orphan_objects": {
+      "type": "array",
+      "description": "Objects with no screen — job/batch/dead code candidates. Trigger `unknown` is the highest risk: investigate before any discard proposal.",
+      "items": {
+        "type": "object",
+        "required": ["object"],
+        "properties": {
+          "object": { "type": "string" },
+          "observed_trigger": { "type": "string", "description": "aligns with `trigger` in source-inventory.schema.json" },
+          "suggested_action": { "type": "string" },
+          "proposed_triage": {
+            "$ref": "./decisions.schema.json#/$defs/triage",
+            "description": "Optional and always PROPOSED: `discard` is a hard gate — requires business users (AGENTS.md), never decided by score."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4545 @@
+{
+  "system": "Turnos de canchas (GeneXus 9, .NET Win, KB C:\\KBs\\GeneXus9\\EstimadorMigrador2027, Model2)",
+  "surveyed_at": "2026-12-28T13:13:15.393Z",
+  "objects": [
+    {
+      "id": "OBJ-0001",
+      "name": "TBLO001",
+      "type": "transaction",
+      "tables": [
+        "BLO001",
+        "CAN001"
+      ],
+      "called_by": [
+        "OBJ-0002",
+        "OBJ-0008"
+      ],
+      "calls": [
+        "OBJ-0027",
+        "OBJ-0011",
+        "OBJ-0003"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "BloNro",
+          "description": "Bloqueo",
+          "control_type": "attribute",
+          "source_ref": "TBLO001.Structure"
+        },
+        {
+          "name": "CanCod",
+          "description": "Cancha",
+          "control_type": "attribute",
+          "source_ref": "TBLO001.Structure"
+        },
+        {
+          "name": "CanNom",
+          "description": "Nombre",
+          "control_type": "attribute",
+          "source_ref": "TBLO001.Structure"
+        },
+        {
+          "name": "BloFec",
+          "description": "Fecha",
+          "control_type": "attribute",
+          "source_ref": "TBLO001.Structure"
+        },
+        {
+          "name": "BloHorDes",
+          "description": "Hora desde",
+          "control_type": "attribute",
+          "source_ref": "TBLO001.Structure"
+        },
+        {
+          "name": "BloHorHas",
+          "description": "Hora hasta",
+          "control_type": "attribute",
+          "source_ref": "TBLO001.Structure"
+        },
+        {
+          "name": "BloMot",
+          "description": "Motivo",
+          "control_type": "attribute",
+          "source_ref": "TBLO001.Structure"
+        },
+        {
+          "name": "BloObs",
+          "description": "Observaciones",
+          "control_type": "attribute",
+          "source_ref": "TBLO001.Structure"
+        },
+        {
+          "name": "BloUsu",
+          "description": "Usuario",
+          "control_type": "attribute",
+          "source_ref": "TBLO001.Structure"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0001",
+          "description": "El número de bloqueo lo asigna el numerador 'BLO' al insertar y no se edita.",
+          "source_ref": "TBLO001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0002",
+          "description": "El usuario del bloqueo se toma de UserId() al insertar y no se edita.",
+          "source_ref": "TBLO001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0003",
+          "description": "Por defecto la fecha es hoy y el motivo es 1 (Mantenimiento).",
+          "source_ref": "TBLO001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0004",
+          "description": "La hora hasta debe ser mayor a la hora desde.",
+          "source_ref": "TBLO001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0005",
+          "description": "No se pueden crear bloqueos en fechas pasadas (solo se controla en el alta).",
+          "source_ref": "TBLO001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0006",
+          "description": "Al confirmar el alta se muestran las reservas no canceladas que quedan dentro del bloqueo; es informativo y no impide grabar.",
+          "source_ref": "TBLO001.Rules",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "tblo001.cs, llamada a wblo020"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0002",
+      "name": "WBLO010",
+      "type": "workpanel",
+      "tables": [
+        "BLO001",
+        "CAN001"
+      ],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [
+        "OBJ-0001",
+        "OBJ-0006",
+        "OBJ-0005"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "BloNro",
+          "description": "Bloqueo",
+          "control_type": "grid_column",
+          "source_ref": "WBLO010.Form"
+        },
+        {
+          "name": "BloFec",
+          "description": "Fecha",
+          "control_type": "grid_column",
+          "source_ref": "WBLO010.Form"
+        },
+        {
+          "name": "BloHorDes",
+          "description": "Hora desde",
+          "control_type": "grid_column",
+          "source_ref": "WBLO010.Form"
+        },
+        {
+          "name": "BloHorHas",
+          "description": "Hora hasta",
+          "control_type": "grid_column",
+          "source_ref": "WBLO010.Form"
+        },
+        {
+          "name": "CanNom",
+          "description": "Nombre",
+          "control_type": "grid_column",
+          "source_ref": "WBLO010.Form"
+        },
+        {
+          "name": "BloMot",
+          "description": "Motivo",
+          "control_type": "grid_column",
+          "source_ref": "WBLO010.Form"
+        },
+        {
+          "name": "BloObs",
+          "description": "Observaciones",
+          "control_type": "grid_column",
+          "source_ref": "WBLO010.Form"
+        },
+        {
+          "name": "Event 'Nuevo'",
+          "description": "Nuevo",
+          "control_type": "button",
+          "source_ref": "WBLO010.Form"
+        },
+        {
+          "name": "Event 'Reubicar'",
+          "description": "Reubicar reservas",
+          "control_type": "button",
+          "source_ref": "WBLO010.Form"
+        },
+        {
+          "name": "Event 'Eliminar'",
+          "description": "Eliminar",
+          "control_type": "button",
+          "source_ref": "WBLO010.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "Cerrar",
+          "control_type": "button",
+          "source_ref": "WBLO010.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0007",
+          "description": "La lista de bloqueos se filtra opcionalmente desde una fecha.",
+          "source_ref": "WBLO010.Conditions",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0008",
+          "description": "Eliminar un bloqueo pide confirmación y lo borra físicamente.",
+          "source_ref": "WBLO010.Event 'Eliminar'",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0003",
+      "name": "WBLO020",
+      "type": "workpanel",
+      "tables": [
+        "CLI001",
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0001"
+      ],
+      "calls": [],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "ResNro",
+          "description": "Reserva",
+          "control_type": "grid_column",
+          "source_ref": "WBLO020.Form"
+        },
+        {
+          "name": "ResFec",
+          "description": "Fecha",
+          "control_type": "grid_column",
+          "source_ref": "WBLO020.Form"
+        },
+        {
+          "name": "ResHorIni",
+          "description": "Hora inicio",
+          "control_type": "grid_column",
+          "source_ref": "WBLO020.Form"
+        },
+        {
+          "name": "ResHorFin",
+          "description": "Hora fin",
+          "control_type": "grid_column",
+          "source_ref": "WBLO020.Form"
+        },
+        {
+          "name": "CliNom",
+          "description": "Nombre y apellido",
+          "control_type": "grid_column",
+          "source_ref": "WBLO020.Form"
+        },
+        {
+          "name": "ResTel",
+          "description": "Teléfono de contacto",
+          "control_type": "grid_column",
+          "source_ref": "WBLO020.Form"
+        },
+        {
+          "name": "ResEst",
+          "description": "Estado",
+          "control_type": "grid_column",
+          "source_ref": "WBLO020.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "Aceptar",
+          "control_type": "button",
+          "source_ref": "WBLO020.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0009",
+          "description": "Una reserva está afectada si es de la misma cancha y fecha, no está cancelada y su horario se cruza con el del bloqueo.",
+          "source_ref": "WBLO020.Conditions",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0004",
+      "name": "PBLO050",
+      "type": "procedure",
+      "tables": [
+        "BLO001"
+      ],
+      "called_by": [
+        "OBJ-0056",
+        "OBJ-0057"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0010",
+          "description": "Un turno está bloqueado si existe un bloqueo de la misma cancha y fecha cuyo horario se cruza con el del turno.",
+          "source_ref": "PBLO050.Source",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0005",
+      "name": "PBLO051",
+      "type": "procedure",
+      "tables": [
+        "BLO001"
+      ],
+      "called_by": [
+        "OBJ-0002"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": []
+    },
+    {
+      "id": "OBJ-0006",
+      "name": "PBLO060",
+      "type": "procedure",
+      "tables": [
+        "BLO001",
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0002"
+      ],
+      "calls": [
+        "OBJ-0007"
+      ],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0011",
+          "description": "Reubicar recorre de a una las reservas afectadas por el bloqueo y pide una decisión: mover a otra cancha, cancelar o dejar. Confirma en la base después de cada una.",
+          "source_ref": "PBLO060.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "pblo060.cs, executePrivate"
+        },
+        {
+          "id": "BR-0012",
+          "description": "Al mover una reserva solo cambia la cancha: no valida superposición, bloqueo ni estado de la cancha destino, ni recalcula el precio.",
+          "source_ref": "PBLO060.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "pblo060.cs, P00154"
+        },
+        {
+          "id": "BR-0013",
+          "description": "Al cancelar por bloqueo se pone estado C y motivo 'Cancha bloqueada', sin recalcular saldo ni deuda del cliente.",
+          "source_ref": "PBLO060.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "pblo060.cs, P00155"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0007",
+      "name": "WBLO061",
+      "type": "workpanel",
+      "tables": [
+        "CAN001",
+        "CLI001",
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0006"
+      ],
+      "calls": [
+        "OBJ-0011"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "Event 'BuscarCancha'",
+          "description": "Buscar cancha",
+          "control_type": "button",
+          "source_ref": "WBLO061.Form"
+        },
+        {
+          "name": "Event 'Mover'",
+          "description": "Mover",
+          "control_type": "button",
+          "source_ref": "WBLO061.Form"
+        },
+        {
+          "name": "Event 'Cancelar'",
+          "description": "Cancelar reserva",
+          "control_type": "button",
+          "source_ref": "WBLO061.Form"
+        },
+        {
+          "name": "Event 'Dejar'",
+          "description": "Dejar",
+          "control_type": "button",
+          "source_ref": "WBLO061.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0014",
+          "description": "Se puede elegir Mover sin haber seleccionado otra cancha: devuelve cancha 0.",
+          "source_ref": "WBLO061.Event 'Mover'",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0008",
+      "name": "WCAL010",
+      "type": "workpanel",
+      "tables": [],
+      "called_by": [
+        "OBJ-0040",
+        "OBJ-0056"
+      ],
+      "calls": [
+        "OBJ-0029",
+        "OBJ-0030",
+        "OBJ-0063",
+        "OBJ-0056",
+        "OBJ-0058",
+        "OBJ-0064",
+        "OBJ-0001",
+        "OBJ-0009"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "GHora",
+          "description": "Hora",
+          "control_type": "grid_column",
+          "source_ref": "WCAL010.Form"
+        },
+        {
+          "name": "C1",
+          "description": "C1",
+          "control_type": "grid_column",
+          "source_ref": "WCAL010.Form"
+        },
+        {
+          "name": "C2",
+          "description": "C2",
+          "control_type": "grid_column",
+          "source_ref": "WCAL010.Form"
+        },
+        {
+          "name": "C3",
+          "description": "C3",
+          "control_type": "grid_column",
+          "source_ref": "WCAL010.Form"
+        },
+        {
+          "name": "C4",
+          "description": "C4",
+          "control_type": "grid_column",
+          "source_ref": "WCAL010.Form"
+        },
+        {
+          "name": "C5",
+          "description": "C5",
+          "control_type": "grid_column",
+          "source_ref": "WCAL010.Form"
+        },
+        {
+          "name": "C6",
+          "description": "C6",
+          "control_type": "grid_column",
+          "source_ref": "WCAL010.Form"
+        },
+        {
+          "name": "Event 'Anterior'",
+          "description": "< Día anterior",
+          "control_type": "button",
+          "source_ref": "WCAL010.Form"
+        },
+        {
+          "name": "Event 'Siguiente'",
+          "description": "Día siguiente >",
+          "control_type": "button",
+          "source_ref": "WCAL010.Form"
+        },
+        {
+          "name": "Event 'Reservar'",
+          "description": "Reservar",
+          "control_type": "button",
+          "source_ref": "WCAL010.Form"
+        },
+        {
+          "name": "Event 'VerTurno'",
+          "description": "Ver turno",
+          "control_type": "button",
+          "source_ref": "WCAL010.Form"
+        },
+        {
+          "name": "Event 'Bloquear'",
+          "description": "Bloquear",
+          "control_type": "button",
+          "source_ref": "WCAL010.Form"
+        },
+        {
+          "name": "Event 'Semana'",
+          "description": "Semana",
+          "control_type": "button",
+          "source_ref": "WCAL010.Form"
+        },
+        {
+          "name": "Event 'Elegir'",
+          "description": "Elegir fecha",
+          "control_type": "button",
+          "source_ref": "WCAL010.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "Cerrar",
+          "control_type": "button",
+          "source_ref": "WCAL010.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0015",
+          "description": "El calendario diario muestra solo las canchas de código 1 a 6, fijas en el código.",
+          "source_ref": "WCAL010.Event Load",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0016",
+          "description": "Los turnos del calendario van de 08:00 a 24:00 cada 60 minutos, fijos en el código (no usa los parámetros de apertura y cierre ni la duración de la cancha).",
+          "source_ref": "WCAL010.Event Load",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0017",
+          "description": "Cada celda muestra el estado del turno con su color y el número de reserva: libre, reservado, seña, pagado, cancelado, cumplido o bloqueado.",
+          "source_ref": "WCAL010.Event Load",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0018",
+          "description": "Desde el calendario solo se puede reservar un turno libre o cancelado; abre el alta con fecha, cancha y hora cargadas.",
+          "source_ref": "WCAL010.Event 'Reservar'",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0019",
+          "description": "Si el detalle devuelve la acción cancelar, la reserva se cancela con motivo 'Cancelada desde el calendario'.",
+          "source_ref": "WCAL010.Event 'VerTurno'",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0020",
+          "description": "El calendario devuelve la fecha elegida a quien lo llamó.",
+          "source_ref": "WCAL010.Rules parm",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0009",
+      "name": "WCAL020",
+      "type": "workpanel",
+      "tables": [],
+      "called_by": [
+        "OBJ-0008",
+        "OBJ-0040"
+      ],
+      "calls": [
+        "OBJ-0029",
+        "OBJ-0030",
+        "OBJ-0063"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "GHora",
+          "description": "Hora",
+          "control_type": "grid_column",
+          "source_ref": "WCAL020.Form"
+        },
+        {
+          "name": "C1",
+          "description": "C1",
+          "control_type": "grid_column",
+          "source_ref": "WCAL020.Form"
+        },
+        {
+          "name": "C2",
+          "description": "C2",
+          "control_type": "grid_column",
+          "source_ref": "WCAL020.Form"
+        },
+        {
+          "name": "C3",
+          "description": "C3",
+          "control_type": "grid_column",
+          "source_ref": "WCAL020.Form"
+        },
+        {
+          "name": "C4",
+          "description": "C4",
+          "control_type": "grid_column",
+          "source_ref": "WCAL020.Form"
+        },
+        {
+          "name": "C5",
+          "description": "C5",
+          "control_type": "grid_column",
+          "source_ref": "WCAL020.Form"
+        },
+        {
+          "name": "C6",
+          "description": "C6",
+          "control_type": "grid_column",
+          "source_ref": "WCAL020.Form"
+        },
+        {
+          "name": "C7",
+          "description": "C7",
+          "control_type": "grid_column",
+          "source_ref": "WCAL020.Form"
+        },
+        {
+          "name": "Event 'Anterior'",
+          "description": "< Semana anterior",
+          "control_type": "button",
+          "source_ref": "WCAL020.Form"
+        },
+        {
+          "name": "Event 'Siguiente'",
+          "description": "Semana siguiente >",
+          "control_type": "button",
+          "source_ref": "WCAL020.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "Cerrar",
+          "control_type": "button",
+          "source_ref": "WCAL020.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0021",
+          "description": "La semana arranca el lunes; si la fecha es domingo, la cuenta pasa al lunes siguiente y no al de esa semana.",
+          "source_ref": "WCAL020.Event Start",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0022",
+          "description": "El calendario semanal muestra una sola cancha (por defecto la 1) en siete días, con los mismos turnos y colores que el diario.",
+          "source_ref": "WCAL020.Event Load",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0010",
+      "name": "TCAN001",
+      "type": "transaction",
+      "tables": [
+        "CAN001"
+      ],
+      "called_by": [
+        "OBJ-0013"
+      ],
+      "calls": [
+        "OBJ-0027",
+        "OBJ-0012",
+        "OBJ-0059"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "CanCod",
+          "description": "Cancha",
+          "control_type": "attribute",
+          "source_ref": "TCAN001.Structure"
+        },
+        {
+          "name": "CanNom",
+          "description": "Nombre",
+          "control_type": "attribute",
+          "source_ref": "TCAN001.Structure"
+        },
+        {
+          "name": "CanTip",
+          "description": "Tipo (jugadores)",
+          "control_type": "attribute",
+          "source_ref": "TCAN001.Structure"
+        },
+        {
+          "name": "CanDsc",
+          "description": "Descripción",
+          "control_type": "attribute",
+          "source_ref": "TCAN001.Structure"
+        },
+        {
+          "name": "CanPre",
+          "description": "Precio por hora",
+          "control_type": "attribute",
+          "source_ref": "TCAN001.Structure"
+        },
+        {
+          "name": "CanDur",
+          "description": "Duración del turno (min)",
+          "control_type": "attribute",
+          "source_ref": "TCAN001.Structure"
+        },
+        {
+          "name": "CanEst",
+          "description": "Estado",
+          "control_type": "attribute",
+          "source_ref": "TCAN001.Structure"
+        },
+        {
+          "name": "CanFot",
+          "description": "Foto (archivo)",
+          "control_type": "attribute",
+          "source_ref": "TCAN001.Structure"
+        },
+        {
+          "name": "CanFecAlt",
+          "description": "Fecha de alta",
+          "control_type": "attribute",
+          "source_ref": "TCAN001.Structure"
+        },
+        {
+          "name": "CanUsuAlt",
+          "description": "Usuario de alta",
+          "control_type": "attribute",
+          "source_ref": "TCAN001.Structure"
+        },
+        {
+          "name": "Event 'VerFoto'",
+          "description": "Ver foto",
+          "control_type": "button",
+          "source_ref": "TCAN001.Form"
+        },
+        {
+          "name": "Event 'ElegirFoto'",
+          "description": "Elegir foto",
+          "control_type": "button",
+          "source_ref": "TCAN001.Form"
+        },
+        {
+          "name": "Event 'VerReservas'",
+          "description": "Ver reservas",
+          "control_type": "button",
+          "source_ref": "TCAN001.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0023",
+          "description": "El código de cancha lo asigna el numerador 'CAN' y no se edita.",
+          "source_ref": "TCAN001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0024",
+          "description": "Por defecto la cancha es Activa, con turnos de 60 minutos y fecha de alta de hoy; fecha y usuario de alta no se editan.",
+          "source_ref": "TCAN001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0025",
+          "description": "El nombre de la cancha es obligatorio.",
+          "source_ref": "TCAN001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0026",
+          "description": "El tipo de cancha solo puede ser 5, 7, 8 u 11.",
+          "source_ref": "TCAN001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0027",
+          "description": "El precio por hora debe ser mayor a cero.",
+          "source_ref": "TCAN001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0028",
+          "description": "Si la duración no es 60 ni 90 minutos se avisa, pero se permite.",
+          "source_ref": "TCAN001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0029",
+          "description": "Las canchas nunca se borran: se pasan a Inactiva.",
+          "source_ref": "TCAN001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0030",
+          "description": "Si cambia el precio en una modificación, se ofrece actualizar las reservas futuras sin pagos.",
+          "source_ref": "TCAN001.Rules",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "tcan001.cs, llamada a wcan020"
+        },
+        {
+          "id": "BR-0031",
+          "description": "El botón Elegir foto no hace nada: la llamada al explorador está comentada. La ruta de la foto se escribe a mano.",
+          "source_ref": "TCAN001.Event 'ElegirFoto'",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0011",
+      "name": "WCAN010",
+      "type": "workpanel",
+      "tables": [
+        "CAN001"
+      ],
+      "called_by": [
+        "OBJ-0001",
+        "OBJ-0007",
+        "OBJ-0056",
+        "OBJ-0057",
+        "OBJ-0074"
+      ],
+      "calls": [],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "CanCod",
+          "description": "Cancha",
+          "control_type": "grid_column",
+          "source_ref": "WCAN010.Form"
+        },
+        {
+          "name": "CanNom",
+          "description": "Nombre",
+          "control_type": "grid_column",
+          "source_ref": "WCAN010.Form"
+        },
+        {
+          "name": "CanTip",
+          "description": "Tipo (jugadores)",
+          "control_type": "grid_column",
+          "source_ref": "WCAN010.Form"
+        },
+        {
+          "name": "CanPre",
+          "description": "Precio por hora",
+          "control_type": "grid_column",
+          "source_ref": "WCAN010.Form"
+        },
+        {
+          "name": "CanDur",
+          "description": "Duración del turno (min)",
+          "control_type": "grid_column",
+          "source_ref": "WCAN010.Form"
+        },
+        {
+          "name": "Event Enter",
+          "description": "Seleccionar",
+          "control_type": "button",
+          "source_ref": "WCAN010.Form"
+        },
+        {
+          "name": "Event 'Cancelar'",
+          "description": "Cancelar",
+          "control_type": "button",
+          "source_ref": "WCAN010.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0032",
+          "description": "El selector de canchas muestra solo las activas.",
+          "source_ref": "WCAN010.Conditions",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0012",
+      "name": "WCAN020",
+      "type": "workpanel",
+      "tables": [
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0010"
+      ],
+      "calls": [
+        "OBJ-0016"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "Event 'Actualizar'",
+          "description": "Actualizar reservas",
+          "control_type": "button",
+          "source_ref": "WCAN020.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "No actualizar",
+          "control_type": "button",
+          "source_ref": "WCAN020.Form"
+        }
+      ],
+      "extracted_rules": []
+    },
+    {
+      "id": "OBJ-0013",
+      "name": "WCAN030",
+      "type": "workpanel",
+      "tables": [
+        "CAN001"
+      ],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [
+        "OBJ-0010",
+        "OBJ-0059",
+        "OBJ-0014"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "CanCod",
+          "description": "Cancha",
+          "control_type": "grid_column",
+          "source_ref": "WCAN030.Form"
+        },
+        {
+          "name": "CanNom",
+          "description": "Nombre",
+          "control_type": "grid_column",
+          "source_ref": "WCAN030.Form"
+        },
+        {
+          "name": "CanTip",
+          "description": "Tipo (jugadores)",
+          "control_type": "grid_column",
+          "source_ref": "WCAN030.Form"
+        },
+        {
+          "name": "CanPre",
+          "description": "Precio por hora",
+          "control_type": "grid_column",
+          "source_ref": "WCAN030.Form"
+        },
+        {
+          "name": "CanDur",
+          "description": "Duración del turno (min)",
+          "control_type": "grid_column",
+          "source_ref": "WCAN030.Form"
+        },
+        {
+          "name": "CanEst",
+          "description": "Estado",
+          "control_type": "grid_column",
+          "source_ref": "WCAN030.Form"
+        },
+        {
+          "name": "Event 'Ficha'",
+          "description": "Nueva / Modificar",
+          "control_type": "button",
+          "source_ref": "WCAN030.Form"
+        },
+        {
+          "name": "Event 'Reservas'",
+          "description": "Ver reservas",
+          "control_type": "button",
+          "source_ref": "WCAN030.Form"
+        },
+        {
+          "name": "Event 'Aumento'",
+          "description": "Aumento de precios",
+          "control_type": "button",
+          "source_ref": "WCAN030.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "Cerrar",
+          "control_type": "button",
+          "source_ref": "WCAN030.Form"
+        }
+      ],
+      "extracted_rules": []
+    },
+    {
+      "id": "OBJ-0014",
+      "name": "PCAN050",
+      "type": "procedure",
+      "tables": [
+        "CAN001",
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0013",
+        "OBJ-0040"
+      ],
+      "calls": [
+        "OBJ-0015",
+        "OBJ-0034"
+      ],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0035",
+          "description": "El aumento general pide porcentaje y fecha; con porcentaje 0 no hace nada, y si no pide confirmación.",
+          "source_ref": "PCAN050.Source",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0036",
+          "description": "Aumenta el precio de todas las canchas activas y lo redondea sin decimales.",
+          "source_ref": "PCAN050.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "pcan050.cs, P00192"
+        },
+        {
+          "id": "BR-0037",
+          "description": "También aumenta las reservas en estado R, sin pagos y con fecha desde la indicada; no ajusta la deuda del cliente.",
+          "source_ref": "PCAN050.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "pcan050.cs, P00193"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0015",
+      "name": "WCAN051",
+      "type": "workpanel",
+      "tables": [],
+      "called_by": [
+        "OBJ-0014"
+      ],
+      "calls": [],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "Event 'Aceptar'",
+          "description": "Aceptar",
+          "control_type": "button",
+          "source_ref": "WCAN051.Form"
+        },
+        {
+          "name": "Event 'Cancelar'",
+          "description": "Cancelar",
+          "control_type": "button",
+          "source_ref": "WCAN051.Form"
+        }
+      ],
+      "extracted_rules": []
+    },
+    {
+      "id": "OBJ-0016",
+      "name": "PCAN052",
+      "type": "procedure",
+      "tables": [
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0012"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0033",
+          "description": "Actualizar reservas futuras pisa el precio y el saldo de las reservas de la cancha con fecha desde hoy y sin pagos.",
+          "source_ref": "PCAN052.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "pcan052.cs, P00342"
+        },
+        {
+          "id": "BR-0034",
+          "description": "Esa actualización no filtra por estado (también toca canceladas y cumplidas sin pagos) y no ajusta la deuda del cliente.",
+          "source_ref": "PCAN052.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "pcan052.cs, P00342"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0017",
+      "name": "PCIE050",
+      "type": "procedure",
+      "tables": [
+        "RES001PAGO"
+      ],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [
+        "OBJ-0018",
+        "OBJ-0034",
+        "OBJ-0028"
+      ],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0038",
+          "description": "El cierre de caja suma los pagos no anulados de hoy: efectivo por un lado y el resto de los medios por otro.",
+          "source_ref": "PCIE050.Source",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0039",
+          "description": "Si el efectivo contado difiere del calculado, pide confirmación para cerrar; si no se confirma, no graba nada.",
+          "source_ref": "PCIE050.Source",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0040",
+          "description": "El cierre solo queda registrado como texto en el log; no impide cerrar dos veces el mismo día ni bloquea movimientos posteriores.",
+          "source_ref": "PCIE050.Source",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0018",
+      "name": "WCIE051",
+      "type": "workpanel",
+      "tables": [],
+      "called_by": [
+        "OBJ-0017"
+      ],
+      "calls": [],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "Event 'Aceptar'",
+          "description": "Aceptar",
+          "control_type": "button",
+          "source_ref": "WCIE051.Form"
+        }
+      ],
+      "extracted_rules": []
+    },
+    {
+      "id": "OBJ-0019",
+      "name": "TCLI001",
+      "type": "transaction",
+      "tables": [
+        "CLI001",
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0020",
+        "OBJ-0021",
+        "OBJ-0023",
+        "OBJ-0057"
+      ],
+      "calls": [
+        "OBJ-0027",
+        "OBJ-0024",
+        "OBJ-0022"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "CliCod",
+          "description": "Cliente",
+          "control_type": "attribute",
+          "source_ref": "TCLI001.Structure"
+        },
+        {
+          "name": "CliNom",
+          "description": "Nombre y apellido",
+          "control_type": "attribute",
+          "source_ref": "TCLI001.Structure"
+        },
+        {
+          "name": "CliTel",
+          "description": "Teléfono",
+          "control_type": "attribute",
+          "source_ref": "TCLI001.Structure"
+        },
+        {
+          "name": "CliEma",
+          "description": "Email",
+          "control_type": "attribute",
+          "source_ref": "TCLI001.Structure"
+        },
+        {
+          "name": "CliObs",
+          "description": "Observaciones",
+          "control_type": "attribute",
+          "source_ref": "TCLI001.Structure"
+        },
+        {
+          "name": "CliDeu",
+          "description": "Deuda",
+          "control_type": "attribute",
+          "source_ref": "TCLI001.Structure"
+        },
+        {
+          "name": "CliFecUlt",
+          "description": "Última reserva",
+          "control_type": "attribute",
+          "source_ref": "TCLI001.Structure"
+        },
+        {
+          "name": "CliCanRes",
+          "description": "Cantidad de reservas",
+          "control_type": "attribute",
+          "source_ref": "TCLI001.Structure"
+        },
+        {
+          "name": "CliFecAlt",
+          "description": "Fecha de alta",
+          "control_type": "attribute",
+          "source_ref": "TCLI001.Structure"
+        },
+        {
+          "name": "Event 'Historial'",
+          "description": "Historial",
+          "control_type": "button",
+          "source_ref": "TCLI001.Form"
+        },
+        {
+          "name": "Event 'Llamar'",
+          "description": "Llamar",
+          "control_type": "button",
+          "source_ref": "TCLI001.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0041",
+          "description": "El código de cliente lo asigna el numerador 'CLI' y no se edita.",
+          "source_ref": "TCLI001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0042",
+          "description": "Nombre y teléfono del cliente son obligatorios.",
+          "source_ref": "TCLI001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0043",
+          "description": "No puede haber dos clientes con el mismo teléfono.",
+          "source_ref": "TCLI001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0044",
+          "description": "Deuda, última reserva, cantidad de reservas y fecha de alta no se editan a mano.",
+          "source_ref": "TCLI001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0045",
+          "description": "Al modificar un cliente con deuda se muestra un aviso.",
+          "source_ref": "TCLI001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0046",
+          "description": "No se borra un cliente con reservas: lo controlan la cantidad guardada y la integridad referencial contra RES001.",
+          "source_ref": "TCLI001.Rules",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "tcli001.cs, T000911"
+        },
+        {
+          "id": "BR-0047",
+          "description": "El botón Llamar no hace nada: la llamada al discador está comentada (también en pendientes de cobro).",
+          "source_ref": "TCLI001.Event 'Llamar'",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0020",
+      "name": "WCLI010",
+      "type": "workpanel",
+      "tables": [
+        "CLI001"
+      ],
+      "called_by": [
+        "OBJ-0056",
+        "OBJ-0057",
+        "OBJ-0075"
+      ],
+      "calls": [
+        "OBJ-0019"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "CliNom",
+          "description": "Nombre y apellido",
+          "control_type": "grid_column",
+          "source_ref": "WCLI010.Form"
+        },
+        {
+          "name": "CliTel",
+          "description": "Teléfono",
+          "control_type": "grid_column",
+          "source_ref": "WCLI010.Form"
+        },
+        {
+          "name": "CliDeu",
+          "description": "Deuda",
+          "control_type": "grid_column",
+          "source_ref": "WCLI010.Form"
+        },
+        {
+          "name": "CliFecUlt",
+          "description": "Última reserva",
+          "control_type": "grid_column",
+          "source_ref": "WCLI010.Form"
+        },
+        {
+          "name": "CliCod",
+          "description": "Cliente",
+          "control_type": "grid_column",
+          "source_ref": "WCLI010.Form"
+        },
+        {
+          "name": "Event Enter",
+          "description": "Seleccionar",
+          "control_type": "button",
+          "source_ref": "WCLI010.Form"
+        },
+        {
+          "name": "Event 'Nuevo'",
+          "description": "Nuevo cliente",
+          "control_type": "button",
+          "source_ref": "WCLI010.Form"
+        },
+        {
+          "name": "Event 'Cancelar'",
+          "description": "Cancelar",
+          "control_type": "button",
+          "source_ref": "WCLI010.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0048",
+          "description": "Los clientes se buscan por parte del nombre y por comienzo del teléfono.",
+          "source_ref": "WCLI010.Conditions",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0021",
+      "name": "WCLI020",
+      "type": "workpanel",
+      "tables": [
+        "CLI001",
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [
+        "OBJ-0019",
+        "OBJ-0025",
+        "OBJ-0022",
+        "OBJ-0026"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "CliCod",
+          "description": "Cliente",
+          "control_type": "grid_column",
+          "source_ref": "WCLI020.Form"
+        },
+        {
+          "name": "CliNom",
+          "description": "Nombre y apellido",
+          "control_type": "grid_column",
+          "source_ref": "WCLI020.Form"
+        },
+        {
+          "name": "CliTel",
+          "description": "Teléfono",
+          "control_type": "grid_column",
+          "source_ref": "WCLI020.Form"
+        },
+        {
+          "name": "CliEma",
+          "description": "Email",
+          "control_type": "grid_column",
+          "source_ref": "WCLI020.Form"
+        },
+        {
+          "name": "CliDeu",
+          "description": "Deuda",
+          "control_type": "grid_column",
+          "source_ref": "WCLI020.Form"
+        },
+        {
+          "name": "CliCanRes",
+          "description": "Cantidad de reservas",
+          "control_type": "grid_column",
+          "source_ref": "WCLI020.Form"
+        },
+        {
+          "name": "CliFecUlt",
+          "description": "Última reserva",
+          "control_type": "grid_column",
+          "source_ref": "WCLI020.Form"
+        },
+        {
+          "name": "Event 'Nuevo'",
+          "description": "Nuevo",
+          "control_type": "button",
+          "source_ref": "WCLI020.Form"
+        },
+        {
+          "name": "Event 'Modificar'",
+          "description": "Modificar",
+          "control_type": "button",
+          "source_ref": "WCLI020.Form"
+        },
+        {
+          "name": "Event 'Eliminar'",
+          "description": "Eliminar",
+          "control_type": "button",
+          "source_ref": "WCLI020.Form"
+        },
+        {
+          "name": "Event 'Historial'",
+          "description": "Historial",
+          "control_type": "button",
+          "source_ref": "WCLI020.Form"
+        },
+        {
+          "name": "Event 'Recalcular'",
+          "description": "Recalcular deudas",
+          "control_type": "button",
+          "source_ref": "WCLI020.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "Cerrar",
+          "control_type": "button",
+          "source_ref": "WCLI020.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0049",
+          "description": "Desde la lista solo se elimina un cliente sin ninguna reserva (cuentan también las canceladas) y con confirmación.",
+          "source_ref": "WCLI020.Event 'Eliminar'",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0022",
+      "name": "WCLI030",
+      "type": "workpanel",
+      "tables": [
+        "CAN001",
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0019",
+        "OBJ-0021"
+      ],
+      "calls": [],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "ResNro",
+          "description": "Reserva",
+          "control_type": "grid_column",
+          "source_ref": "WCLI030.Form"
+        },
+        {
+          "name": "ResFec",
+          "description": "Fecha",
+          "control_type": "grid_column",
+          "source_ref": "WCLI030.Form"
+        },
+        {
+          "name": "ResHorIni",
+          "description": "Hora inicio",
+          "control_type": "grid_column",
+          "source_ref": "WCLI030.Form"
+        },
+        {
+          "name": "ResHorFin",
+          "description": "Hora fin",
+          "control_type": "grid_column",
+          "source_ref": "WCLI030.Form"
+        },
+        {
+          "name": "CanNom",
+          "description": "Nombre",
+          "control_type": "grid_column",
+          "source_ref": "WCLI030.Form"
+        },
+        {
+          "name": "ResPre",
+          "description": "Precio acordado",
+          "control_type": "grid_column",
+          "source_ref": "WCLI030.Form"
+        },
+        {
+          "name": "ResPag",
+          "description": "Pagado",
+          "control_type": "grid_column",
+          "source_ref": "WCLI030.Form"
+        },
+        {
+          "name": "ResSal",
+          "description": "Saldo",
+          "control_type": "grid_column",
+          "source_ref": "WCLI030.Form"
+        },
+        {
+          "name": "ResEst",
+          "description": "Estado",
+          "control_type": "grid_column",
+          "source_ref": "WCLI030.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "Cerrar",
+          "control_type": "button",
+          "source_ref": "WCLI030.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0050",
+          "description": "El historial muestra todas las reservas del cliente; los totales reservado, pagado y saldo excluyen las canceladas.",
+          "source_ref": "WCLI030.Event Load",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0023",
+      "name": "PCLI050",
+      "type": "procedure",
+      "tables": [
+        "CLI001",
+        "TMP001"
+      ],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [
+        "OBJ-0019"
+      ],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0052",
+          "description": "La importación lee la tabla temporal del usuario, pero nada la carga desde C:\\IMPORTA\\CLIENTES.CSV: la llamada al programa externo está comentada también en el código generado.",
+          "source_ref": "PCLI050.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "pcli050.cs, executePrivate"
+        },
+        {
+          "id": "BR-0053",
+          "description": "Por cada teléfono importado que no existe se abre el alta de cliente vacía (no se precargan los datos) y se cuentan altas y existentes.",
+          "source_ref": "PCLI050.Source",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0024",
+      "name": "PCLI051",
+      "type": "procedure",
+      "tables": [
+        "CLI001"
+      ],
+      "called_by": [
+        "OBJ-0019"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": []
+    },
+    {
+      "id": "OBJ-0025",
+      "name": "PCLI052",
+      "type": "procedure",
+      "tables": [
+        "CLI001"
+      ],
+      "called_by": [
+        "OBJ-0021"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": []
+    },
+    {
+      "id": "OBJ-0026",
+      "name": "PCLI053",
+      "type": "procedure",
+      "tables": [
+        "CLI001",
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0021"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0051",
+          "description": "Recalcular deudas pone en cada cliente la suma de saldos de sus reservas no canceladas y la cantidad total de reservas, incluidas las canceladas.",
+          "source_ref": "PCLI053.Source",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0027",
+      "name": "PCOM050",
+      "type": "procedure",
+      "tables": [
+        "NUM001"
+      ],
+      "called_by": [
+        "OBJ-0001",
+        "OBJ-0010",
+        "OBJ-0019",
+        "OBJ-0056",
+        "OBJ-0057",
+        "OBJ-0069",
+        "OBJ-0076"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0054",
+          "description": "Cada numerador suma 1 al último número y, si no existe, se crea en 1.",
+          "source_ref": "PCOM050.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "pcom050.cs, cleanup"
+        },
+        {
+          "id": "BR-0055",
+          "description": "El numerador confirma la transacción en curso: si después se descarta la operación, el número se pierde.",
+          "source_ref": "Código generado",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "pcom050.cs, cleanup"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0028",
+      "name": "PCOM051",
+      "type": "procedure",
+      "tables": [
+        "LOG001"
+      ],
+      "called_by": [
+        "OBJ-0017",
+        "OBJ-0051",
+        "OBJ-0067"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0056",
+          "description": "El log guarda fecha, hora, usuario, programa y texto, y no confirma por sí mismo.",
+          "source_ref": "PCOM051.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "pcom051.cs, P00022"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0029",
+      "name": "PCOM052",
+      "type": "procedure",
+      "tables": [],
+      "called_by": [
+        "OBJ-0008",
+        "OBJ-0009",
+        "OBJ-0044",
+        "OBJ-0046",
+        "OBJ-0075"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": []
+    },
+    {
+      "id": "OBJ-0030",
+      "name": "PCOM053",
+      "type": "procedure",
+      "tables": [],
+      "called_by": [
+        "OBJ-0008",
+        "OBJ-0009",
+        "OBJ-0045",
+        "OBJ-0075"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": []
+    },
+    {
+      "id": "OBJ-0031",
+      "name": "PCOM054",
+      "type": "procedure",
+      "tables": [
+        "PAR001"
+      ],
+      "called_by": [
+        "OBJ-0036",
+        "OBJ-0053",
+        "OBJ-0059"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0057",
+          "description": "Los botones Exportar llenan la tabla temporal pero no generan ningún archivo: las llamadas a los programas externos están comentadas.",
+          "source_ref": "PCOM054.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "pcom054.cs, executePrivate"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0032",
+      "name": "PCOM055",
+      "type": "procedure",
+      "tables": [
+        "PAR001"
+      ],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0058",
+          "description": "El respaldo borra el archivo CANCHAS_<día>.BAK del directorio de parámetros, copia ahí C:\\DATOS\\CANCHAS.MDF e informa que se generó, sin comprobar el resultado.",
+          "source_ref": "PCOM055.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "pcom055.cs, executePrivate"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0033",
+      "name": "PCOM056",
+      "type": "procedure",
+      "tables": [
+        "CAN001",
+        "CLI001",
+        "RES001",
+        "RES001PAGO"
+      ],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0059",
+          "description": "El tablero muestra las reservas no canceladas de hoy; los turnos ocupados son ese mismo número.",
+          "source_ref": "PCOM056.Source",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0060",
+          "description": "Los turnos libres se estiman como canchas activas × 16 menos las reservas de hoy.",
+          "source_ref": "PCOM056.Source",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0061",
+          "description": "Cobrado hoy es la suma de pagos no anulados con fecha de hoy.",
+          "source_ref": "PCOM056.Source",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0062",
+          "description": "Pendiente de cobro es la suma de la deuda guardada en los clientes, que puede no coincidir con los saldos de las reservas.",
+          "source_ref": "PCOM056.Source",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0034",
+      "name": "WCOM090",
+      "type": "workpanel",
+      "tables": [],
+      "called_by": [
+        "OBJ-0014",
+        "OBJ-0017"
+      ],
+      "calls": [],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "Event 'Si'",
+          "description": "Sí",
+          "control_type": "button",
+          "source_ref": "WCOM090.Form"
+        },
+        {
+          "name": "Event 'No'",
+          "description": "No",
+          "control_type": "button",
+          "source_ref": "WCOM090.Form"
+        }
+      ],
+      "extracted_rules": []
+    },
+    {
+      "id": "OBJ-0035",
+      "name": "TINF001",
+      "type": "transaction",
+      "tables": [
+        "INF001"
+      ],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "InfCod",
+          "description": "Informe",
+          "control_type": "attribute",
+          "source_ref": "TINF001.Structure"
+        },
+        {
+          "name": "InfTit",
+          "description": "Título",
+          "control_type": "attribute",
+          "source_ref": "TINF001.Structure"
+        },
+        {
+          "name": "InfPgm",
+          "description": "Programa",
+          "control_type": "attribute",
+          "source_ref": "TINF001.Structure"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0065",
+          "description": "Un informe parametrizado tiene código, título y nombre de programa.",
+          "source_ref": "TINF001.Structure",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0036",
+      "name": "WINF010",
+      "type": "workpanel",
+      "tables": [],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [
+        "OBJ-0073",
+        "OBJ-0055",
+        "OBJ-0046",
+        "OBJ-0047",
+        "OBJ-0031",
+        "OBJ-0054",
+        "OBJ-0038"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "Event 'Listado'",
+          "description": "Listado de reservas",
+          "control_type": "button",
+          "source_ref": "WINF010.Form"
+        },
+        {
+          "name": "Event 'Recaudacion'",
+          "description": "Recaudación",
+          "control_type": "button",
+          "source_ref": "WINF010.Form"
+        },
+        {
+          "name": "Event 'Ocupacion'",
+          "description": "Ocupación",
+          "control_type": "button",
+          "source_ref": "WINF010.Form"
+        },
+        {
+          "name": "Event 'ExpOcupacion'",
+          "description": "Exportar ocupación",
+          "control_type": "button",
+          "source_ref": "WINF010.Form"
+        },
+        {
+          "name": "Event 'ExpRecaudacion'",
+          "description": "Exportar recaudación",
+          "control_type": "button",
+          "source_ref": "WINF010.Form"
+        },
+        {
+          "name": "Event 'Parametrizado'",
+          "description": "Informe parametrizado",
+          "control_type": "button",
+          "source_ref": "WINF010.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "Cerrar",
+          "control_type": "button",
+          "source_ref": "WINF010.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0063",
+          "description": "Los informes proponen como período desde el primer día del mes hasta hoy.",
+          "source_ref": "WINF010.Event Start",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0037",
+      "name": "WINF011",
+      "type": "workpanel",
+      "tables": [],
+      "called_by": [
+        "OBJ-0055"
+      ],
+      "calls": [],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "Event 'Aceptar'",
+          "description": "Aceptar",
+          "control_type": "button",
+          "source_ref": "WINF011.Form"
+        }
+      ],
+      "extracted_rules": []
+    },
+    {
+      "id": "OBJ-0038",
+      "name": "PINF050",
+      "type": "procedure",
+      "tables": [
+        "INF001"
+      ],
+      "called_by": [
+        "OBJ-0036"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0064",
+          "description": "Un informe parametrizado solo puede ejecutar POCU050, PRES071, RRES095 o WINF011; con otro programa no pasa nada, y sin programa avisa 'El informe no esta configurado'.",
+          "source_ref": "PINF050.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "pinf050.cs, executePrivate"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0039",
+      "name": "TLOG001",
+      "type": "transaction",
+      "tables": [
+        "LOG001"
+      ],
+      "called_by": [],
+      "calls": [],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "LogNro",
+          "description": "Nro",
+          "control_type": "attribute",
+          "source_ref": "TLOG001.Structure"
+        },
+        {
+          "name": "LogFec",
+          "description": "Fecha",
+          "control_type": "attribute",
+          "source_ref": "TLOG001.Structure"
+        },
+        {
+          "name": "LogHor",
+          "description": "Hora",
+          "control_type": "attribute",
+          "source_ref": "TLOG001.Structure"
+        },
+        {
+          "name": "LogUsu",
+          "description": "Usuario",
+          "control_type": "attribute",
+          "source_ref": "TLOG001.Structure"
+        },
+        {
+          "name": "LogPgm",
+          "description": "Programa",
+          "control_type": "attribute",
+          "source_ref": "TLOG001.Structure"
+        },
+        {
+          "name": "LogTxt",
+          "description": "Texto",
+          "control_type": "attribute",
+          "source_ref": "TLOG001.Structure"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0066",
+          "description": "El log se consulta desde el menú parametrizable y no se modifica ni se borra.",
+          "source_ref": "TLOG001.Rules",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "umnu010.cs"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0040",
+      "name": "WMEN000",
+      "type": "workpanel",
+      "tables": [
+        "CAN001",
+        "CLI001",
+        "RES001"
+      ],
+      "called_by": [],
+      "calls": [
+        "OBJ-0033",
+        "OBJ-0058",
+        "OBJ-0064",
+        "OBJ-0048",
+        "OBJ-0008",
+        "OBJ-0009",
+        "OBJ-0036",
+        "OBJ-0021",
+        "OBJ-0013",
+        "OBJ-0002",
+        "OBJ-0059",
+        "OBJ-0060",
+        "OBJ-0049",
+        "OBJ-0044",
+        "OBJ-0045",
+        "OBJ-0053",
+        "OBJ-0042",
+        "OBJ-0052",
+        "OBJ-0043",
+        "OBJ-0041",
+        "OBJ-0035",
+        "OBJ-0056",
+        "OBJ-0057",
+        "OBJ-0074",
+        "OBJ-0017",
+        "OBJ-0067",
+        "OBJ-0014",
+        "OBJ-0023",
+        "OBJ-0032"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "ResFec",
+          "description": "Fecha",
+          "control_type": "grid_column",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "ResHorIni",
+          "description": "Hora inicio",
+          "control_type": "grid_column",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "ResHorFin",
+          "description": "Hora fin",
+          "control_type": "grid_column",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "CanNom",
+          "description": "Nombre",
+          "control_type": "grid_column",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "CliNom",
+          "description": "Nombre y apellido",
+          "control_type": "grid_column",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "ResEst",
+          "description": "Estado",
+          "control_type": "grid_column",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "ResSal",
+          "description": "Saldo",
+          "control_type": "grid_column",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "ResNro",
+          "description": "Reserva",
+          "control_type": "grid_column",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Calendario'",
+          "description": "Calendario diario",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Semanal'",
+          "description": "Calendario semanal",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'NuevaReserva'",
+          "description": "Nueva reserva",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Rapida'",
+          "description": "Reserva rápida",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Asistente'",
+          "description": "Asistente de reserva",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Reservas'",
+          "description": "Reservas",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'DelDia'",
+          "description": "Reservas del día",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Canchas'",
+          "description": "Canchas",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Clientes'",
+          "description": "Clientes",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Bloqueos'",
+          "description": "Bloqueos",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Pendientes'",
+          "description": "Pendientes de cobro",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Caja'",
+          "description": "Cierre de caja",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Informes'",
+          "description": "Informes",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Ocupacion'",
+          "description": "Ocupación",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Demanda'",
+          "description": "Demanda",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Recaudacion'",
+          "description": "Recaudación",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'CierreDia'",
+          "description": "Cierre diario",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Aumento'",
+          "description": "Aumento de precios",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Importar'",
+          "description": "Importar clientes",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Respaldo'",
+          "description": "Respaldo",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'MenuPar'",
+          "description": "Menú parametrizable",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Parametros'",
+          "description": "Parámetros",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Numeradores'",
+          "description": "Numeradores",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Opciones'",
+          "description": "Opciones de menú",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'InfPar'",
+          "description": "Informes parametrizados",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "Salir",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'VerReserva'",
+          "description": "Ver reserva",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Cobrar'",
+          "description": "Cobrar",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        },
+        {
+          "name": "Event 'Actualizar'",
+          "description": "Actualizar",
+          "control_type": "button",
+          "source_ref": "WMEN000.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0067",
+          "description": "El tablero lista las reservas no canceladas desde hoy, ordenadas por fecha.",
+          "source_ref": "WMEN000.Conditions",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0068",
+          "description": "Si el detalle devuelve cancelar, la reserva se cancela con motivo 'Cancelada desde el tablero'.",
+          "source_ref": "WMEN000.Event 'VerReserva'",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0146",
+          "description": "No hay login ni perfiles: cualquiera accede a todo, y el usuario que se graba sale de UserId().",
+          "source_ref": "Toda la KB",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0041",
+      "name": "TMNU001",
+      "type": "transaction",
+      "tables": [
+        "MNU001"
+      ],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "MnuCod",
+          "description": "Opción",
+          "control_type": "attribute",
+          "source_ref": "TMNU001.Structure"
+        },
+        {
+          "name": "MnuTit",
+          "description": "Título",
+          "control_type": "attribute",
+          "source_ref": "TMNU001.Structure"
+        },
+        {
+          "name": "MnuPgm",
+          "description": "Programa",
+          "control_type": "attribute",
+          "source_ref": "TMNU001.Structure"
+        },
+        {
+          "name": "MnuOrd",
+          "description": "Orden",
+          "control_type": "attribute",
+          "source_ref": "TMNU001.Structure"
+        },
+        {
+          "name": "MnuEst",
+          "description": "Activa",
+          "control_type": "attribute",
+          "source_ref": "TMNU001.Structure"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0069",
+          "description": "Una opción de menú necesita programa y por defecto está activa.",
+          "source_ref": "TMNU001.Rules",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0042",
+      "name": "WMNU010",
+      "type": "workpanel",
+      "tables": [],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "MnuOrd",
+          "description": "Orden",
+          "control_type": "grid_column",
+          "source_ref": "WMNU010.Form"
+        },
+        {
+          "name": "MnuTit",
+          "description": "Título",
+          "control_type": "grid_column",
+          "source_ref": "WMNU010.Form"
+        },
+        {
+          "name": "MnuPgm",
+          "description": "Programa",
+          "control_type": "grid_column",
+          "source_ref": "WMNU010.Form"
+        },
+        {
+          "name": "Event Enter",
+          "description": "Ejecutar",
+          "control_type": "button",
+          "source_ref": "WMNU010.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "Cerrar",
+          "control_type": "button",
+          "source_ref": "WMNU010.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0070",
+          "description": "El menú parametrizable lista las opciones activas por orden y solo puede ejecutar los 28 programas previstos en el código generado; con otro nombre no pasa nada.",
+          "source_ref": "WMNU010.Event Enter",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "umnu010.cs"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0043",
+      "name": "TNUM001",
+      "type": "transaction",
+      "tables": [
+        "NUM001"
+      ],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "NumCod",
+          "description": "Numerador",
+          "control_type": "attribute",
+          "source_ref": "TNUM001.Structure"
+        },
+        {
+          "name": "NumDsc",
+          "description": "Descripción",
+          "control_type": "attribute",
+          "source_ref": "TNUM001.Structure"
+        },
+        {
+          "name": "NumUlt",
+          "description": "Último número",
+          "control_type": "attribute",
+          "source_ref": "TNUM001.Structure"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0071",
+          "description": "La descripción del numerador es obligatoria.",
+          "source_ref": "TNUM001.Rules",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0044",
+      "name": "WOCU010",
+      "type": "workpanel",
+      "tables": [
+        "CAN001",
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [
+        "OBJ-0029"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "GTxt",
+          "description": "Detalle",
+          "control_type": "grid_column",
+          "source_ref": "WOCU010.Form"
+        },
+        {
+          "name": "GCant",
+          "description": "Cantidad",
+          "control_type": "grid_column",
+          "source_ref": "WOCU010.Form"
+        },
+        {
+          "name": "GImp",
+          "description": "Importe",
+          "control_type": "grid_column",
+          "source_ref": "WOCU010.Form"
+        },
+        {
+          "name": "GImp2",
+          "description": "Importe",
+          "control_type": "grid_column",
+          "source_ref": "WOCU010.Form"
+        },
+        {
+          "name": "GPorc",
+          "description": "%",
+          "control_type": "grid_column",
+          "source_ref": "WOCU010.Form"
+        },
+        {
+          "name": "Event 'Refrescar'",
+          "description": "Refrescar",
+          "control_type": "button",
+          "source_ref": "WOCU010.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "Cerrar",
+          "control_type": "button",
+          "source_ref": "WOCU010.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0072",
+          "description": "La ocupación por cancha divide las horas de reservas no canceladas por 16 horas por día del período (fijo) e incluye canchas inactivas.",
+          "source_ref": "WOCU010.Event Load",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0045",
+      "name": "WOCU011",
+      "type": "workpanel",
+      "tables": [
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [
+        "OBJ-0030"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "GTxt",
+          "description": "Detalle",
+          "control_type": "grid_column",
+          "source_ref": "WOCU011.Form"
+        },
+        {
+          "name": "GCant",
+          "description": "Cantidad",
+          "control_type": "grid_column",
+          "source_ref": "WOCU011.Form"
+        },
+        {
+          "name": "GPorc",
+          "description": "%",
+          "control_type": "grid_column",
+          "source_ref": "WOCU011.Form"
+        },
+        {
+          "name": "Event 'Refrescar'",
+          "description": "Refrescar",
+          "control_type": "button",
+          "source_ref": "WOCU011.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "Cerrar",
+          "control_type": "button",
+          "source_ref": "WOCU011.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0073",
+          "description": "La demanda se ve por día de la semana o por hora de inicio, como cantidad y porcentaje sobre las reservas no canceladas del período.",
+          "source_ref": "WOCU011.Event Load",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0074",
+          "description": "En la vista por hora solo cuentan las reservas que empiezan en punto entre 08 y 23; las de :30 suman al total pero no a ninguna fila.",
+          "source_ref": "WOCU011.Event Load",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0046",
+      "name": "POCU050",
+      "type": "procedure",
+      "tables": [
+        "CAN001",
+        "RES001",
+        "TMP001"
+      ],
+      "called_by": [
+        "OBJ-0036"
+      ],
+      "calls": [
+        "OBJ-0029"
+      ],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0075",
+          "description": "El informe de ocupación usa el mismo cálculo que la pantalla y lo guarda en la tabla temporal del usuario.",
+          "source_ref": "POCU050.Source",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0047",
+      "name": "ROCU090",
+      "type": "report",
+      "tables": [
+        "TMP001"
+      ],
+      "called_by": [
+        "OBJ-0036"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": []
+    },
+    {
+      "id": "OBJ-0048",
+      "name": "WPAG010",
+      "type": "workpanel",
+      "tables": [
+        "RES001",
+        "RES001PAGO"
+      ],
+      "called_by": [
+        "OBJ-0040",
+        "OBJ-0049",
+        "OBJ-0056",
+        "OBJ-0058",
+        "OBJ-0059",
+        "OBJ-0060"
+      ],
+      "calls": [
+        "OBJ-0050",
+        "OBJ-0051"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "PagLin",
+          "description": "Pago",
+          "control_type": "grid_column",
+          "source_ref": "WPAG010.Form"
+        },
+        {
+          "name": "PagFec",
+          "description": "Fecha",
+          "control_type": "grid_column",
+          "source_ref": "WPAG010.Form"
+        },
+        {
+          "name": "PagImp",
+          "description": "Importe",
+          "control_type": "grid_column",
+          "source_ref": "WPAG010.Form"
+        },
+        {
+          "name": "PagMed",
+          "description": "Medio",
+          "control_type": "grid_column",
+          "source_ref": "WPAG010.Form"
+        },
+        {
+          "name": "PagObs",
+          "description": "Observaciones",
+          "control_type": "grid_column",
+          "source_ref": "WPAG010.Form"
+        },
+        {
+          "name": "PagAnu",
+          "description": "Anulado",
+          "control_type": "grid_column",
+          "source_ref": "WPAG010.Form"
+        },
+        {
+          "name": "PagUsu",
+          "description": "Usuario",
+          "control_type": "grid_column",
+          "source_ref": "WPAG010.Form"
+        },
+        {
+          "name": "Event 'Agregar'",
+          "description": "Agregar pago",
+          "control_type": "button",
+          "source_ref": "WPAG010.Form"
+        },
+        {
+          "name": "Event 'Anular'",
+          "description": "Anular pago",
+          "control_type": "button",
+          "source_ref": "WPAG010.Form"
+        },
+        {
+          "name": "Event 'Confirmar'",
+          "description": "Confirmar",
+          "control_type": "button",
+          "source_ref": "WPAG010.Form"
+        },
+        {
+          "name": "Event 'Descartar'",
+          "description": "Descartar",
+          "control_type": "button",
+          "source_ref": "WPAG010.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "Cerrar",
+          "control_type": "button",
+          "source_ref": "WPAG010.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0076",
+          "description": "El importe del pago debe ser mayor a cero; si supera el saldo se avisa, pero se permite.",
+          "source_ref": "WPAG010.Event 'Agregar'",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0077",
+          "description": "Los pagos agregados quedan pendientes hasta Confirmar; Descartar los deshace y al cerrar con cambios se pregunta.",
+          "source_ref": "WPAG010.Event 'Confirmar'",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0078",
+          "description": "La pantalla de pagos no controla el estado de la reserva: permite cobrar canceladas y cumplidas.",
+          "source_ref": "WPAG010.Event 'Agregar'",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "wpag010.cs"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0049",
+      "name": "WPAG020",
+      "type": "workpanel",
+      "tables": [
+        "CAN001",
+        "CLI001",
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [
+        "OBJ-0048",
+        "OBJ-0058",
+        "OBJ-0064"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "ResNro",
+          "description": "Reserva",
+          "control_type": "grid_column",
+          "source_ref": "WPAG020.Form"
+        },
+        {
+          "name": "ResFec",
+          "description": "Fecha",
+          "control_type": "grid_column",
+          "source_ref": "WPAG020.Form"
+        },
+        {
+          "name": "ResHorIni",
+          "description": "Hora inicio",
+          "control_type": "grid_column",
+          "source_ref": "WPAG020.Form"
+        },
+        {
+          "name": "CanNom",
+          "description": "Nombre",
+          "control_type": "grid_column",
+          "source_ref": "WPAG020.Form"
+        },
+        {
+          "name": "CliNom",
+          "description": "Nombre y apellido",
+          "control_type": "grid_column",
+          "source_ref": "WPAG020.Form"
+        },
+        {
+          "name": "CliTel",
+          "description": "Teléfono",
+          "control_type": "grid_column",
+          "source_ref": "WPAG020.Form"
+        },
+        {
+          "name": "ResPre",
+          "description": "Precio acordado",
+          "control_type": "grid_column",
+          "source_ref": "WPAG020.Form"
+        },
+        {
+          "name": "ResPag",
+          "description": "Pagado",
+          "control_type": "grid_column",
+          "source_ref": "WPAG020.Form"
+        },
+        {
+          "name": "ResSal",
+          "description": "Saldo",
+          "control_type": "grid_column",
+          "source_ref": "WPAG020.Form"
+        },
+        {
+          "name": "Event 'Cobrar'",
+          "description": "Cobrar",
+          "control_type": "button",
+          "source_ref": "WPAG020.Form"
+        },
+        {
+          "name": "Event 'Detalle'",
+          "description": "Detalle",
+          "control_type": "button",
+          "source_ref": "WPAG020.Form"
+        },
+        {
+          "name": "Event 'Llamar'",
+          "description": "Llamar",
+          "control_type": "button",
+          "source_ref": "WPAG020.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "Cerrar",
+          "control_type": "button",
+          "source_ref": "WPAG020.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0084",
+          "description": "Pendientes de cobro son las reservas no canceladas con saldo mayor a cero, con su total.",
+          "source_ref": "WPAG020.Conditions",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0085",
+          "description": "Si el detalle devuelve cancelar, la reserva se cancela con motivo 'Cancelada desde pendientes de cobro'.",
+          "source_ref": "WPAG020.Event 'Detalle'",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0050",
+      "name": "PPAG050",
+      "type": "procedure",
+      "tables": [
+        "CLI001",
+        "RES001",
+        "RES001PAGO"
+      ],
+      "called_by": [
+        "OBJ-0048"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0079",
+          "description": "El número de pago es el último de la reserva más uno; se guarda con fecha de hoy, usuario y sin anular.",
+          "source_ref": "PPAG050.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "ppag050.cs, P00162"
+        },
+        {
+          "id": "BR-0080",
+          "description": "Al cobrar se suma al pagado y se recalcula el saldo: con saldo 0 o menor queda Pagada, y si no, Seña. Pisa también los estados Cancelada y Cumplida.",
+          "source_ref": "PPAG050.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "ppag050.cs, P00165"
+        },
+        {
+          "id": "BR-0081",
+          "description": "Al cobrar se descuenta el importe de la deuda del cliente.",
+          "source_ref": "PPAG050.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "ppag050.cs, P00166"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0051",
+      "name": "PPAG051",
+      "type": "procedure",
+      "tables": [
+        "RES001PAGO"
+      ],
+      "called_by": [
+        "OBJ-0048"
+      ],
+      "calls": [
+        "OBJ-0028",
+        "OBJ-0062"
+      ],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0082",
+          "description": "Anular un pago lo marca con fecha de anulación (no lo borra), lo registra en el log y recalcula la reserva.",
+          "source_ref": "PPAG051.Source",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0083",
+          "description": "Al anular, el recálculo confirma en la base: la anulación y los pagos pendientes ya no se pueden descartar, contra lo que dice el comentario de la KB.",
+          "source_ref": "Código generado",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "pres051.cs, cleanup"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0052",
+      "name": "TPAR001",
+      "type": "transaction",
+      "tables": [
+        "PAR001"
+      ],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "ParCod",
+          "description": "Código",
+          "control_type": "attribute",
+          "source_ref": "TPAR001.Structure"
+        },
+        {
+          "name": "ParEmp",
+          "description": "Nombre del complejo",
+          "control_type": "attribute",
+          "source_ref": "TPAR001.Structure"
+        },
+        {
+          "name": "ParHorApe",
+          "description": "Hora de apertura",
+          "control_type": "attribute",
+          "source_ref": "TPAR001.Structure"
+        },
+        {
+          "name": "ParHorCie",
+          "description": "Hora de cierre",
+          "control_type": "attribute",
+          "source_ref": "TPAR001.Structure"
+        },
+        {
+          "name": "ParDirExp",
+          "description": "Directorio de exportación",
+          "control_type": "attribute",
+          "source_ref": "TPAR001.Structure"
+        },
+        {
+          "name": "ParDirRes",
+          "description": "Directorio de respaldo",
+          "control_type": "attribute",
+          "source_ref": "TPAR001.Structure"
+        },
+        {
+          "name": "ParPorSen",
+          "description": "Porcentaje de seña",
+          "control_type": "attribute",
+          "source_ref": "TPAR001.Structure"
+        },
+        {
+          "name": "ParCanMax",
+          "description": "Canchas en el calendario",
+          "control_type": "attribute",
+          "source_ref": "TPAR001.Structure"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0086",
+          "description": "Hay una única fila de parámetros, la 1.",
+          "source_ref": "TPAR001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0087",
+          "description": "Por defecto: apertura 08:00, cierre 24:00 y 6 canchas en el calendario.",
+          "source_ref": "TPAR001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0088",
+          "description": "Apertura, cierre y cantidad de canchas del calendario se guardan, pero ningún otro objeto los usa.",
+          "source_ref": "TPAR001.Structure",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0053",
+      "name": "WREC010",
+      "type": "workpanel",
+      "tables": [
+        "RES001",
+        "TMP001"
+      ],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [
+        "OBJ-0054",
+        "OBJ-0031"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "TmpTxt1",
+          "description": "Texto 1",
+          "control_type": "grid_column",
+          "source_ref": "WREC010.Form"
+        },
+        {
+          "name": "TmpNum1",
+          "description": "Número 1",
+          "control_type": "grid_column",
+          "source_ref": "WREC010.Form"
+        },
+        {
+          "name": "TmpNum2",
+          "description": "Número 2",
+          "control_type": "grid_column",
+          "source_ref": "WREC010.Form"
+        },
+        {
+          "name": "Event 'Calcular'",
+          "description": "Calcular",
+          "control_type": "button",
+          "source_ref": "WREC010.Form"
+        },
+        {
+          "name": "Event 'Exportar'",
+          "description": "Exportar",
+          "control_type": "button",
+          "source_ref": "WREC010.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "Cerrar",
+          "control_type": "button",
+          "source_ref": "WREC010.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0091",
+          "description": "La pantalla de recaudación muestra además el total reservado y el pendiente de las reservas no canceladas del período.",
+          "source_ref": "WREC010.Event Refresh",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0092",
+          "description": "La grilla lee la temporal del usuario: hasta presionar Calcular puede mostrar datos de otro informe anterior.",
+          "source_ref": "WREC010.Conditions",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0054",
+      "name": "PREC050",
+      "type": "procedure",
+      "tables": [
+        "RES001PAGO",
+        "TMP001"
+      ],
+      "called_by": [
+        "OBJ-0036",
+        "OBJ-0053",
+        "OBJ-0055"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0089",
+          "description": "La recaudación agrupa los pagos no anulados del período por día, semana, mes o medio de pago.",
+          "source_ref": "PREC050.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "prec050.cs, P00223"
+        },
+        {
+          "id": "BR-0090",
+          "description": "La semana de recaudación empieza el domingo, a diferencia del calendario semanal, que empieza el lunes.",
+          "source_ref": "PREC050.Source",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0055",
+      "name": "RREC090",
+      "type": "report",
+      "tables": [
+        "TMP001"
+      ],
+      "called_by": [
+        "OBJ-0036"
+      ],
+      "calls": [
+        "OBJ-0037",
+        "OBJ-0054"
+      ],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0093",
+          "description": "El informe por medio de pago pide el período al abrirse e ignora las fechas elegidas en la pantalla de informes.",
+          "source_ref": "RREC090.Source",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0056",
+      "name": "TRES001",
+      "type": "transaction",
+      "tables": [
+        "CAN001",
+        "CLI001",
+        "RES001",
+        "RES001PAGO"
+      ],
+      "called_by": [
+        "OBJ-0008",
+        "OBJ-0040",
+        "OBJ-0058",
+        "OBJ-0059",
+        "OBJ-0069"
+      ],
+      "calls": [
+        "OBJ-0027",
+        "OBJ-0061",
+        "OBJ-0004",
+        "OBJ-0020",
+        "OBJ-0011",
+        "OBJ-0071",
+        "OBJ-0062",
+        "OBJ-0008",
+        "OBJ-0048",
+        "OBJ-0072"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "ResNro",
+          "description": "Reserva",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "ResFec",
+          "description": "Fecha",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "CanCod",
+          "description": "Cancha",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "CanNom",
+          "description": "Nombre",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "CanPre",
+          "description": "Precio por hora",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "CanEst",
+          "description": "Estado",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "ResHorIni",
+          "description": "Hora inicio",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "ResHorFin",
+          "description": "Hora fin",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "CliCod",
+          "description": "Cliente",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "CliNom",
+          "description": "Nombre y apellido",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "CliTel",
+          "description": "Teléfono",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "ResTel",
+          "description": "Teléfono de contacto",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "ResPre",
+          "description": "Precio acordado",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "ResPag",
+          "description": "Pagado",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "ResSal",
+          "description": "Saldo",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "ResEst",
+          "description": "Estado",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "ResEstPag",
+          "description": "Estado de pago",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "ResMotCan",
+          "description": "Motivo de cancelación",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "ResObs",
+          "description": "Observaciones",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "ResUsu",
+          "description": "Usuario",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "ResFecAlt",
+          "description": "Fecha de alta",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "ResHorAlt",
+          "description": "Hora de alta",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "ResFlg",
+          "description": "Marca de proceso",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "PagLin",
+          "description": "Pago",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "PagFec",
+          "description": "Fecha",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "PagImp",
+          "description": "Importe",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "PagMed",
+          "description": "Medio",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "PagObs",
+          "description": "Observaciones",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "PagAnu",
+          "description": "Anulado",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "PagUsu",
+          "description": "Usuario",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "PagFecAnu",
+          "description": "Fecha de anulación",
+          "control_type": "attribute",
+          "source_ref": "TRES001.Structure"
+        },
+        {
+          "name": "Event 'Disponibilidad'",
+          "description": "Disponibilidad",
+          "control_type": "button",
+          "source_ref": "TRES001.Form"
+        },
+        {
+          "name": "Event 'Cobrar'",
+          "description": "Cobrar",
+          "control_type": "button",
+          "source_ref": "TRES001.Form"
+        },
+        {
+          "name": "Event 'Comprobante'",
+          "description": "Comprobante",
+          "control_type": "button",
+          "source_ref": "TRES001.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0094",
+          "description": "El número de reserva lo asigna el numerador 'RES' y no se edita.",
+          "source_ref": "TRES001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0095",
+          "description": "El alta puede recibir fecha, cancha y hora precargadas.",
+          "source_ref": "TRES001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0096",
+          "description": "Una reserva nueva empieza Reservada y sin pagos, y guarda usuario, fecha y hora de alta.",
+          "source_ref": "TRES001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0097",
+          "description": "El precio propuesto es el precio por hora de la cancha, sin multiplicar por la duración; el usuario puede cambiarlo.",
+          "source_ref": "TRES001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0098",
+          "description": "El saldo es el precio menos lo pagado.",
+          "source_ref": "TRES001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0099",
+          "description": "No se puede crear una reserva en una cancha inactiva.",
+          "source_ref": "TRES001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0100",
+          "description": "La hora de inicio debe estar entre 08:00 y 23:30, fijo en el código.",
+          "source_ref": "TRES001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0101",
+          "description": "La hora de fin debe ser mayor a la de inicio.",
+          "source_ref": "TRES001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0102",
+          "description": "No se puede modificar una reserva cancelada.",
+          "source_ref": "TRES001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0103",
+          "description": "No se puede grabar una reserva no cancelada que se superponga con otra o con un bloqueo.",
+          "source_ref": "TRES001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0104",
+          "description": "La transacción no impide reservar en fechas pasadas.",
+          "source_ref": "TRES001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0105",
+          "description": "Al pasar una reserva a Cancelada se pide el motivo.",
+          "source_ref": "TRES001.Rules",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "tres001.cs, llamada a wres090"
+        },
+        {
+          "id": "BR-0106",
+          "description": "En los pagos cargados desde la reserva el importe debe ser mayor a cero; por defecto son de hoy y en efectivo.",
+          "source_ref": "TRES001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0107",
+          "description": "Las reservas no se borran, se cancelan; los pagos no se borran, se anulan.",
+          "source_ref": "TRES001.Rules",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0108",
+          "description": "Después de confirmar la reserva se recalculan pagado, saldo, estado y deuda en una transacción de base de datos aparte.",
+          "source_ref": "TRES001.Rules",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "tres001.cs, línea 2787 (Commit) y 2790 (pres051)"
+        },
+        {
+          "id": "BR-0109",
+          "description": "Al crear una reserva o cambiarle el precio desde esta pantalla, la deuda del cliente no aumenta, porque el saldo ya estaba grabado cuando se calcula la diferencia. Tampoco suma la cantidad de reservas.",
+          "source_ref": "TRES001.Rules / PRES051",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "tres001.cs + pres051.cs"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0057",
+      "name": "WRES010",
+      "type": "workpanel",
+      "tables": [
+        "CAN001",
+        "CLI001",
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [
+        "OBJ-0011",
+        "OBJ-0020",
+        "OBJ-0019",
+        "OBJ-0004",
+        "OBJ-0027",
+        "OBJ-0065"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "Event 'BuscarCancha'",
+          "description": "Buscar cancha",
+          "control_type": "button",
+          "source_ref": "WRES010.Form"
+        },
+        {
+          "name": "Event 'BuscarCliente'",
+          "description": "Buscar cliente",
+          "control_type": "button",
+          "source_ref": "WRES010.Form"
+        },
+        {
+          "name": "Event 'NuevoCliente'",
+          "description": "Nuevo cliente",
+          "control_type": "button",
+          "source_ref": "WRES010.Form"
+        },
+        {
+          "name": "Event 'Disponible'",
+          "description": "Disponible?",
+          "control_type": "button",
+          "source_ref": "WRES010.Form"
+        },
+        {
+          "name": "Event 'Grabar'",
+          "description": "Grabar",
+          "control_type": "button",
+          "source_ref": "WRES010.Form"
+        },
+        {
+          "name": "Event 'Limpiar'",
+          "description": "Limpiar",
+          "control_type": "button",
+          "source_ref": "WRES010.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "Cerrar",
+          "control_type": "button",
+          "source_ref": "WRES010.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0110",
+          "description": "La reserva rápida exige cliente, hora hasta mayor a hora desde, horario libre y cancha no bloqueada.",
+          "source_ref": "WRES010.Event 'Grabar'",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0111",
+          "description": "La reserva rápida no valida cancha inactiva, fecha pasada ni horario del complejo, a diferencia de la pantalla de reservas.",
+          "source_ref": "WRES010.Event 'Grabar'",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0112",
+          "description": "Si no se indica precio, se usa el de la cancha.",
+          "source_ref": "WRES010.Event 'Grabar'",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0113",
+          "description": "Al elegir un cliente con deuda se avisa el importe.",
+          "source_ref": "WRES010.Event 'BuscarCliente'",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0114",
+          "description": "Al volver del alta se toma el cliente de mayor código, aunque el alta se haya cancelado.",
+          "source_ref": "WRES010.Event 'NuevoCliente'",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0058",
+      "name": "WRES020",
+      "type": "workpanel",
+      "tables": [
+        "CAN001",
+        "CLI001",
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0008",
+        "OBJ-0040",
+        "OBJ-0049",
+        "OBJ-0059",
+        "OBJ-0060"
+      ],
+      "calls": [
+        "OBJ-0048",
+        "OBJ-0056",
+        "OBJ-0069",
+        "OBJ-0072"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "Event 'Cobrar'",
+          "description": "Cobrar",
+          "control_type": "button",
+          "source_ref": "WRES020.Form"
+        },
+        {
+          "name": "Event 'Modificar'",
+          "description": "Modificar",
+          "control_type": "button",
+          "source_ref": "WRES020.Form"
+        },
+        {
+          "name": "Event 'Fijo'",
+          "description": "Turno fijo semanal",
+          "control_type": "button",
+          "source_ref": "WRES020.Form"
+        },
+        {
+          "name": "Event 'Comprobante'",
+          "description": "Comprobante",
+          "control_type": "button",
+          "source_ref": "WRES020.Form"
+        },
+        {
+          "name": "Event 'CancelarRes'",
+          "description": "Cancelar reserva",
+          "control_type": "button",
+          "source_ref": "WRES020.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "Cerrar",
+          "control_type": "button",
+          "source_ref": "WRES020.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0115",
+          "description": "El detalle no cancela: devuelve la acción a la pantalla que lo abrió, y no permite pedirla si ya está cancelada.",
+          "source_ref": "WRES020.Event 'CancelarRes'",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0059",
+      "name": "WRES030",
+      "type": "workpanel",
+      "tables": [
+        "CAN001",
+        "CLI001",
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0010",
+        "OBJ-0013",
+        "OBJ-0040"
+      ],
+      "calls": [
+        "OBJ-0058",
+        "OBJ-0056",
+        "OBJ-0064",
+        "OBJ-0048",
+        "OBJ-0073",
+        "OBJ-0070",
+        "OBJ-0031"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "ResNro",
+          "description": "Reserva",
+          "control_type": "grid_column",
+          "source_ref": "WRES030.Form"
+        },
+        {
+          "name": "ResFec",
+          "description": "Fecha",
+          "control_type": "grid_column",
+          "source_ref": "WRES030.Form"
+        },
+        {
+          "name": "ResHorIni",
+          "description": "Hora inicio",
+          "control_type": "grid_column",
+          "source_ref": "WRES030.Form"
+        },
+        {
+          "name": "ResHorFin",
+          "description": "Hora fin",
+          "control_type": "grid_column",
+          "source_ref": "WRES030.Form"
+        },
+        {
+          "name": "CanNom",
+          "description": "Nombre",
+          "control_type": "grid_column",
+          "source_ref": "WRES030.Form"
+        },
+        {
+          "name": "CliNom",
+          "description": "Nombre y apellido",
+          "control_type": "grid_column",
+          "source_ref": "WRES030.Form"
+        },
+        {
+          "name": "ResPre",
+          "description": "Precio acordado",
+          "control_type": "grid_column",
+          "source_ref": "WRES030.Form"
+        },
+        {
+          "name": "ResSal",
+          "description": "Saldo",
+          "control_type": "grid_column",
+          "source_ref": "WRES030.Form"
+        },
+        {
+          "name": "ResEst",
+          "description": "Estado",
+          "control_type": "grid_column",
+          "source_ref": "WRES030.Form"
+        },
+        {
+          "name": "ResEstPag",
+          "description": "Estado de pago",
+          "control_type": "grid_column",
+          "source_ref": "WRES030.Form"
+        },
+        {
+          "name": "Event 'Detalle'",
+          "description": "Detalle",
+          "control_type": "button",
+          "source_ref": "WRES030.Form"
+        },
+        {
+          "name": "Event 'Modificar'",
+          "description": "Modificar",
+          "control_type": "button",
+          "source_ref": "WRES030.Form"
+        },
+        {
+          "name": "Event 'Cancelar'",
+          "description": "Cancelar",
+          "control_type": "button",
+          "source_ref": "WRES030.Form"
+        },
+        {
+          "name": "Event 'Cobrar'",
+          "description": "Cobrar",
+          "control_type": "button",
+          "source_ref": "WRES030.Form"
+        },
+        {
+          "name": "Event 'Imprimir'",
+          "description": "Imprimir",
+          "control_type": "button",
+          "source_ref": "WRES030.Form"
+        },
+        {
+          "name": "Event 'Exportar'",
+          "description": "Exportar",
+          "control_type": "button",
+          "source_ref": "WRES030.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "Cerrar",
+          "control_type": "button",
+          "source_ref": "WRES030.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0116",
+          "description": "Las reservas se filtran por rango de fechas, cancha, cliente y estado; todos los filtros son opcionales.",
+          "source_ref": "WRES030.Conditions",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0117",
+          "description": "Desde la consulta se cancela con confirmación y motivo 'Cancelada desde la consulta'.",
+          "source_ref": "WRES030.Event 'Cancelar'",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0118",
+          "description": "La consulta ignora lo que devuelve el detalle: cancelar desde ahí no tiene efecto (lo mismo pasa en reservas del día).",
+          "source_ref": "WRES030.Event 'Detalle'",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0060",
+      "name": "WRES031",
+      "type": "workpanel",
+      "tables": [
+        "CAN001",
+        "CLI001",
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [
+        "OBJ-0066",
+        "OBJ-0048",
+        "OBJ-0058"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "Sel",
+          "description": "Sel",
+          "control_type": "grid_column",
+          "source_ref": "WRES031.Form"
+        },
+        {
+          "name": "ResHorIni",
+          "description": "Hora inicio",
+          "control_type": "grid_column",
+          "source_ref": "WRES031.Form"
+        },
+        {
+          "name": "ResHorFin",
+          "description": "Hora fin",
+          "control_type": "grid_column",
+          "source_ref": "WRES031.Form"
+        },
+        {
+          "name": "CanNom",
+          "description": "Nombre",
+          "control_type": "grid_column",
+          "source_ref": "WRES031.Form"
+        },
+        {
+          "name": "CliNom",
+          "description": "Nombre y apellido",
+          "control_type": "grid_column",
+          "source_ref": "WRES031.Form"
+        },
+        {
+          "name": "ResTel",
+          "description": "Teléfono de contacto",
+          "control_type": "grid_column",
+          "source_ref": "WRES031.Form"
+        },
+        {
+          "name": "ResSal",
+          "description": "Saldo",
+          "control_type": "grid_column",
+          "source_ref": "WRES031.Form"
+        },
+        {
+          "name": "ResEst",
+          "description": "Estado",
+          "control_type": "grid_column",
+          "source_ref": "WRES031.Form"
+        },
+        {
+          "name": "ResNro",
+          "description": "Reserva",
+          "control_type": "grid_column",
+          "source_ref": "WRES031.Form"
+        },
+        {
+          "name": "Event 'Cumplidas'",
+          "description": "Marcar cumplidas",
+          "control_type": "button",
+          "source_ref": "WRES031.Form"
+        },
+        {
+          "name": "Event 'Cobrar'",
+          "description": "Cobrar",
+          "control_type": "button",
+          "source_ref": "WRES031.Form"
+        },
+        {
+          "name": "Event 'Detalle'",
+          "description": "Detalle",
+          "control_type": "button",
+          "source_ref": "WRES031.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "Cerrar",
+          "control_type": "button",
+          "source_ref": "WRES031.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0119",
+          "description": "En reservas del día se marcan varias y se pasan juntas a Cumplida, sin controlar saldo pendiente ni estado.",
+          "source_ref": "WRES031.Event 'Cumplidas'",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0061",
+      "name": "PRES050",
+      "type": "procedure",
+      "tables": [
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0056"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0120",
+          "description": "Dos reservas se superponen si son de la misma cancha y fecha, ninguna está cancelada y los horarios se cruzan; que una termine cuando empieza la otra no es superposición.",
+          "source_ref": "PRES050.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "pres050.cs, P00082"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0062",
+      "name": "PRES051",
+      "type": "procedure",
+      "tables": [
+        "CLI001",
+        "RES001",
+        "RES001PAGO"
+      ],
+      "called_by": [
+        "OBJ-0051",
+        "OBJ-0056",
+        "OBJ-0064"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0121",
+          "description": "El pagado es la suma de pagos no anulados; una reserva cancelada queda con saldo 0.",
+          "source_ref": "PRES051.Source",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0122",
+          "description": "Sin pagos queda Reservada, con pago parcial queda Seña y con el total queda Pagada; no cambia el estado de canceladas ni cumplidas.",
+          "source_ref": "PRES051.Source",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0123",
+          "description": "La deuda del cliente se ajusta por la diferencia de saldo y se actualiza su última reserva si la fecha es mayor.",
+          "source_ref": "PRES051.Source",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0063",
+      "name": "PRES052",
+      "type": "procedure",
+      "tables": [
+        "BLO001",
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0008",
+        "OBJ-0009",
+        "OBJ-0075"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0124",
+          "description": "El estado de un turno es el de la reserva que cubre esa hora exacta; una no cancelada tiene prioridad sobre una cancelada, y si no hay reserva activa se busca un bloqueo.",
+          "source_ref": "PRES052.Source",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0064",
+      "name": "PRES053",
+      "type": "procedure",
+      "tables": [
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0008",
+        "OBJ-0040",
+        "OBJ-0049",
+        "OBJ-0059"
+      ],
+      "calls": [
+        "OBJ-0062"
+      ],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0125",
+          "description": "Cancelar pone estado C y motivo y recalcula: el saldo queda en 0 y baja la deuda. Los pagos hechos se conservan y no se genera devolución.",
+          "source_ref": "PRES053.Source",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0065",
+      "name": "PRES054",
+      "type": "procedure",
+      "tables": [
+        "CLI001",
+        "RES001",
+        "RES001PAGO"
+      ],
+      "called_by": [
+        "OBJ-0057",
+        "OBJ-0076"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0126",
+          "description": "El alta con seña no valida nada: guarda la reserva y, si hay seña, un pago número 1 con observación 'Seña'.",
+          "source_ref": "PRES054.Source",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0127",
+          "description": "Con seña la reserva queda en estado Seña y pago parcial, aunque la seña cubra el total.",
+          "source_ref": "PRES054.Source",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0128",
+          "description": "El alta con seña suma a la deuda el precio menos la seña, suma una reserva y pisa la última reserva aunque la fecha sea anterior.",
+          "source_ref": "PRES054.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "pres054.cs, P00295"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0066",
+      "name": "PRES055",
+      "type": "procedure",
+      "tables": [
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0060"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": []
+    },
+    {
+      "id": "OBJ-0067",
+      "name": "PRES060",
+      "type": "procedure",
+      "tables": [
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [
+        "OBJ-0068",
+        "OBJ-0028"
+      ],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0129",
+          "description": "El cierre diario procesa las reservas anteriores a hoy en estado Reservada, Seña o Pagada; las que no tienen saldo pasan a Cumplida.",
+          "source_ref": "PRES060.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "pres060.cs, executePrivate"
+        },
+        {
+          "id": "BR-0130",
+          "description": "Por cada reserva con saldo se pregunta: cumplida, no vino (cancela con motivo 'No se presento') o dejar como está.",
+          "source_ref": "PRES060.Source",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0131",
+          "description": "Cancelar por 'no vino' no recalcula saldo ni deuda del cliente.",
+          "source_ref": "PRES060.Source",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "pres060.cs, P00133"
+        },
+        {
+          "id": "BR-0132",
+          "description": "Cada reserva procesada queda en el log, incluso si se eligió dejarla.",
+          "source_ref": "PRES060.Source",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0068",
+      "name": "WRES061",
+      "type": "workpanel",
+      "tables": [
+        "CLI001",
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0067"
+      ],
+      "calls": [],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "Event 'Cumplida'",
+          "description": "Cumplida",
+          "control_type": "button",
+          "source_ref": "WRES061.Form"
+        },
+        {
+          "name": "Event 'NoVino'",
+          "description": "No vino",
+          "control_type": "button",
+          "source_ref": "WRES061.Form"
+        },
+        {
+          "name": "Event 'Dejar'",
+          "description": "Dejar",
+          "control_type": "button",
+          "source_ref": "WRES061.Form"
+        }
+      ],
+      "extracted_rules": []
+    },
+    {
+      "id": "OBJ-0069",
+      "name": "PRES070",
+      "type": "procedure",
+      "tables": [
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0058"
+      ],
+      "calls": [
+        "OBJ-0027",
+        "OBJ-0056"
+      ],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0133",
+          "description": "El turno fijo copia la reserva a las 4 semanas siguientes, mismo día y horario, sin pagos y con marca de proceso 'F'.",
+          "source_ref": "PRES070.Source",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0134",
+          "description": "Si una semana está ocupada, avisa y sigue con las demás; al final abre la última reserva generada.",
+          "source_ref": "PRES070.Source",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0135",
+          "description": "El turno fijo no controla bloqueos ni cancha inactiva, y no actualiza deuda ni cantidad de reservas del cliente (hay un TODO en el código).",
+          "source_ref": "PRES070.Source",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0070",
+      "name": "PRES071",
+      "type": "procedure",
+      "tables": [
+        "CAN001",
+        "CLI001",
+        "RES001",
+        "TMP001"
+      ],
+      "called_by": [
+        "OBJ-0059"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0136",
+          "description": "La exportación de reservas incluye todas las del período, también las canceladas, e ignora los filtros de cancha, cliente y estado.",
+          "source_ref": "PRES071.Source",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0071",
+      "name": "WRES090",
+      "type": "workpanel",
+      "tables": [],
+      "called_by": [
+        "OBJ-0056"
+      ],
+      "calls": [],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "Event 'Aceptar'",
+          "description": "Aceptar",
+          "control_type": "button",
+          "source_ref": "WRES090.Form"
+        }
+      ],
+      "extracted_rules": []
+    },
+    {
+      "id": "OBJ-0072",
+      "name": "RRES091",
+      "type": "report",
+      "tables": [
+        "CAN001",
+        "CLI001",
+        "RES001",
+        "RES001PAGO"
+      ],
+      "called_by": [
+        "OBJ-0056",
+        "OBJ-0058"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0137",
+          "description": "El comprobante muestra los datos de la reserva, sus importes y sus pagos, sin excluir los anulados.",
+          "source_ref": "RRES091.Source",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0073",
+      "name": "RRES095",
+      "type": "report",
+      "tables": [
+        "CAN001",
+        "CLI001",
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0036",
+        "OBJ-0059"
+      ],
+      "calls": [],
+      "trigger": "event",
+      "extracted_rules": [
+        {
+          "id": "BR-0138",
+          "description": "El listado de reservas incluye las canceladas, también en los totales de precio y saldo.",
+          "source_ref": "RRES095.Source",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0074",
+      "name": "WRES101",
+      "type": "workpanel",
+      "tables": [
+        "CAN001"
+      ],
+      "called_by": [
+        "OBJ-0040"
+      ],
+      "calls": [
+        "OBJ-0011",
+        "OBJ-0075"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "Event 'BuscarCancha'",
+          "description": "Buscar cancha",
+          "control_type": "button",
+          "source_ref": "WRES101.Form"
+        },
+        {
+          "name": "Event 'Siguiente'",
+          "description": "Siguiente >",
+          "control_type": "button",
+          "source_ref": "WRES101.Form"
+        },
+        {
+          "name": "Event 'Cerrar'",
+          "description": "Cerrar",
+          "control_type": "button",
+          "source_ref": "WRES101.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0139",
+          "description": "El asistente exige cancha y una fecha de hoy en adelante.",
+          "source_ref": "WRES101.Event 'Siguiente'",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0075",
+      "name": "WRES102",
+      "type": "workpanel",
+      "tables": [
+        "CLI001"
+      ],
+      "called_by": [
+        "OBJ-0074"
+      ],
+      "calls": [
+        "OBJ-0029",
+        "OBJ-0030",
+        "OBJ-0063",
+        "OBJ-0020",
+        "OBJ-0076"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "GHora",
+          "description": "Hora",
+          "control_type": "grid_column",
+          "source_ref": "WRES102.Form"
+        },
+        {
+          "name": "GTxt",
+          "description": "Detalle",
+          "control_type": "grid_column",
+          "source_ref": "WRES102.Form"
+        },
+        {
+          "name": "Event 'BuscarCliente'",
+          "description": "Buscar cliente",
+          "control_type": "button",
+          "source_ref": "WRES102.Form"
+        },
+        {
+          "name": "Event 'Anterior'",
+          "description": "< Anterior",
+          "control_type": "button",
+          "source_ref": "WRES102.Form"
+        },
+        {
+          "name": "Event 'Siguiente'",
+          "description": "Siguiente >",
+          "control_type": "button",
+          "source_ref": "WRES102.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0140",
+          "description": "El asistente exige un turno libre y un cliente; la hora de fin sale de la duración indicada, 60 minutos por defecto.",
+          "source_ref": "WRES102.Event 'Siguiente'",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0141",
+          "description": "El asistente controla solo la hora de inicio: con más de 60 minutos puede superponerse con otra reserva o un bloqueo, o terminar después de las 24:00.",
+          "source_ref": "WRES102.Event 'Siguiente'",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0076",
+      "name": "WRES103",
+      "type": "workpanel",
+      "tables": [
+        "CAN001",
+        "PAR001"
+      ],
+      "called_by": [
+        "OBJ-0075"
+      ],
+      "calls": [
+        "OBJ-0027",
+        "OBJ-0065",
+        "OBJ-0077"
+      ],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "Event 'Anterior'",
+          "description": "< Anterior",
+          "control_type": "button",
+          "source_ref": "WRES103.Form"
+        },
+        {
+          "name": "Event 'Siguiente'",
+          "description": "Siguiente >",
+          "control_type": "button",
+          "source_ref": "WRES103.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0142",
+          "description": "La seña sugerida es el porcentaje de los parámetros sobre el precio de la cancha, sin decimales.",
+          "source_ref": "WRES103.Event Start",
+          "assessment": "confirmed"
+        },
+        {
+          "id": "BR-0143",
+          "description": "El paso 3 graba la reserva sin confirmar, y no vuelve a verificar si el turno sigue libre.",
+          "source_ref": "WRES103.Event 'Siguiente'",
+          "assessment": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0077",
+      "name": "WRES104",
+      "type": "workpanel",
+      "tables": [
+        "CAN001",
+        "CLI001",
+        "RES001"
+      ],
+      "called_by": [
+        "OBJ-0076"
+      ],
+      "calls": [],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "Event 'Confirmar'",
+          "description": "Confirmar",
+          "control_type": "button",
+          "source_ref": "WRES104.Form"
+        },
+        {
+          "name": "Event 'Volver'",
+          "description": "< Volver",
+          "control_type": "button",
+          "source_ref": "WRES104.Form"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0144",
+          "description": "El paso 4 confirma la reserva; Volver o cerrar la ventana la deshace.",
+          "source_ref": "WRES104.Event 'Confirmar'",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "wres104.cs, CommitDataStores y RollbackDataStores"
+        }
+      ]
+    },
+    {
+      "id": "OBJ-0078",
+      "name": "TTMP001",
+      "type": "transaction",
+      "tables": [
+        "TMP001"
+      ],
+      "called_by": [],
+      "calls": [],
+      "trigger": "screen",
+      "controls": [
+        {
+          "name": "TmpUsu",
+          "description": "Usuario",
+          "control_type": "attribute",
+          "source_ref": "TTMP001.Structure"
+        },
+        {
+          "name": "TmpLin",
+          "description": "Línea",
+          "control_type": "attribute",
+          "source_ref": "TTMP001.Structure"
+        },
+        {
+          "name": "TmpTxt1",
+          "description": "Texto 1",
+          "control_type": "attribute",
+          "source_ref": "TTMP001.Structure"
+        },
+        {
+          "name": "TmpTxt2",
+          "description": "Texto 2",
+          "control_type": "attribute",
+          "source_ref": "TTMP001.Structure"
+        },
+        {
+          "name": "TmpNum1",
+          "description": "Número 1",
+          "control_type": "attribute",
+          "source_ref": "TTMP001.Structure"
+        },
+        {
+          "name": "TmpNum2",
+          "description": "Número 2",
+          "control_type": "attribute",
+          "source_ref": "TTMP001.Structure"
+        },
+        {
+          "name": "TmpNum3",
+          "description": "Número 3",
+          "control_type": "attribute",
+          "source_ref": "TTMP001.Structure"
+        }
+      ],
+      "extracted_rules": [
+        {
+          "id": "BR-0145",
+          "description": "La tabla temporal de informes es de trabajo por usuario; su pantalla se abre solo desde el menú parametrizable.",
+          "source_ref": "TTMP001.Rules",
+          "assessment": "confirmed",
+          "generated_code_confirmation": "umnu010.cs"
+        }
+      ]
+    }
+  ]
+}

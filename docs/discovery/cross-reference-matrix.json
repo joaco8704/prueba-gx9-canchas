@@ -1,0 +1,947 @@
+{
+  "system": "Turnos de canchas (GeneXus 9, .NET Win, KB C:\\KBs\\GeneXus9\\EstimadorMigrador2027, Model2)",
+  "cross_referenced_at": "2026-12-28T13:13:15.393Z",
+  "confidence_threshold": 0.85,
+  "links": [
+    {
+      "screen": "SCR-0001",
+      "object": "OBJ-0001",
+      "rules": [
+        "BR-0001",
+        "BR-0002",
+        "BR-0003",
+        "BR-0004",
+        "BR-0005",
+        "BR-0006"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto TBLO001 (sin crawl); ruta: WMEN000 › 'Bloqueos' → WBLO010 › 'Nuevo' → TBLO001",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WBLO010",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0002",
+      "object": "OBJ-0002",
+      "rules": [
+        "BR-0007",
+        "BR-0008",
+        "BR-0011",
+        "BR-0012",
+        "BR-0013"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WBLO010 (sin crawl); ruta: WMEN000 › 'Bloqueos' → WBLO010",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "full_spec",
+        "evidence": "Entrada propia del usuario",
+        "decided_by": "agent"
+      },
+      "notes": "Arrastra: PBLO051, PBLO060"
+    },
+    {
+      "screen": "SCR-0003",
+      "object": "OBJ-0003",
+      "rules": [
+        "BR-0009"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WBLO020 (sin crawl); ruta: WMEN000 › 'Bloqueos' → WBLO010 › 'Nuevo' → TBLO001 › 'regla/proceso' → WBLO020",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WBLO010",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0004",
+      "object": "OBJ-0007",
+      "rules": [
+        "BR-0014"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WBLO061 (sin crawl); ruta: WMEN000 › 'Bloqueos' → WBLO010 › 'Reubicar' → PBLO060 › 'regla/proceso' → WBLO061",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WBLO010",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0005",
+      "object": "OBJ-0008",
+      "rules": [
+        "BR-0015",
+        "BR-0016",
+        "BR-0017",
+        "BR-0018",
+        "BR-0019",
+        "BR-0020",
+        "BR-0124",
+        "BR-0125"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WCAL010 (sin crawl); ruta: WMEN000 › 'Calendario' → WCAL010",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "full_spec",
+        "evidence": "Entrada propia del usuario",
+        "decided_by": "agent"
+      },
+      "notes": "Arrastra: PRES052, PRES053"
+    },
+    {
+      "screen": "SCR-0006",
+      "object": "OBJ-0009",
+      "rules": [
+        "BR-0021",
+        "BR-0022",
+        "BR-0124"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WCAL020 (sin crawl); ruta: WMEN000 › 'Semanal' → WCAL020",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WCAL010",
+        "decided_by": "agent"
+      },
+      "notes": "Arrastra: PRES052"
+    },
+    {
+      "screen": "SCR-0007",
+      "object": "OBJ-0010",
+      "rules": [
+        "BR-0023",
+        "BR-0024",
+        "BR-0025",
+        "BR-0026",
+        "BR-0027",
+        "BR-0028",
+        "BR-0029",
+        "BR-0030",
+        "BR-0031"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto TCAN001 (sin crawl); ruta: WMEN000 › 'Canchas' → WCAN030 › 'Ficha' → TCAN001",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WCAN030",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0008",
+      "object": "OBJ-0011",
+      "rules": [
+        "BR-0032"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WCAN010 (sin crawl); ruta: WMEN000 › 'NuevaReserva' → TRES001 › 'regla/proceso' → WCAN010",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WCAN030",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0009",
+      "object": "OBJ-0012",
+      "rules": [
+        "BR-0033",
+        "BR-0034"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WCAN020 (sin crawl); ruta: WMEN000 › 'Canchas' → WCAN030 › 'Ficha' → TCAN001 › 'regla/proceso' → WCAN020",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WCAN030",
+        "decided_by": "agent"
+      },
+      "notes": "Arrastra: PCAN052"
+    },
+    {
+      "screen": "SCR-0010",
+      "object": "OBJ-0013",
+      "rules": [
+        "BR-0035",
+        "BR-0036",
+        "BR-0037"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WCAN030 (sin crawl); ruta: WMEN000 › 'Canchas' → WCAN030",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "full_spec",
+        "evidence": "Entrada propia del usuario",
+        "decided_by": "agent"
+      },
+      "notes": "Arrastra: PCAN050"
+    },
+    {
+      "screen": "SCR-0011",
+      "object": "OBJ-0015",
+      "rules": [],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WCAN051 (sin crawl); ruta: WMEN000 › 'Aumento' → PCAN050 › 'regla/proceso' → WCAN051",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WCAN030",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0012",
+      "object": "OBJ-0018",
+      "rules": [
+        "BR-0038",
+        "BR-0039",
+        "BR-0040"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WCIE051 (sin crawl); ruta: WMEN000 › 'Caja' → PCIE050 › 'regla/proceso' → WCIE051",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "light_spec",
+        "evidence": "Entrada propia del usuario",
+        "decided_by": "agent"
+      },
+      "notes": "Arrastra: PCIE050"
+    },
+    {
+      "screen": "SCR-0013",
+      "object": "OBJ-0019",
+      "rules": [
+        "BR-0041",
+        "BR-0042",
+        "BR-0043",
+        "BR-0044",
+        "BR-0045",
+        "BR-0046",
+        "BR-0047"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto TCLI001 (sin crawl); ruta: WMEN000 › 'Clientes' → WCLI020 › 'Nuevo' → TCLI001",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WCLI020",
+        "decided_by": "agent"
+      },
+      "notes": "Arrastra: PCLI051"
+    },
+    {
+      "screen": "SCR-0014",
+      "object": "OBJ-0020",
+      "rules": [
+        "BR-0048"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WCLI010 (sin crawl); ruta: WMEN000 › 'NuevaReserva' → TRES001 › 'regla/proceso' → WCLI010",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WCLI020",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0015",
+      "object": "OBJ-0021",
+      "rules": [
+        "BR-0049",
+        "BR-0052",
+        "BR-0053",
+        "BR-0051"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WCLI020 (sin crawl); ruta: WMEN000 › 'Clientes' → WCLI020",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "full_spec",
+        "evidence": "Entrada propia del usuario",
+        "decided_by": "agent"
+      },
+      "notes": "Arrastra: PCLI050, PCLI052, PCLI053"
+    },
+    {
+      "screen": "SCR-0016",
+      "object": "OBJ-0022",
+      "rules": [
+        "BR-0050"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WCLI030 (sin crawl); ruta: WMEN000 › 'Clientes' → WCLI020 › 'Historial' → WCLI030",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WCLI020",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0017",
+      "object": "OBJ-0034",
+      "rules": [],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WCOM090 (sin crawl); ruta: WMEN000 › 'Aumento' → PCAN050 › 'regla/proceso' → WCOM090",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "inventory_satellite",
+        "evidence": "Utilidad sin negocio propio",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0018",
+      "object": "OBJ-0035",
+      "rules": [
+        "BR-0065"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto TINF001 (sin crawl); ruta: WMEN000 › 'InfPar' → TINF001",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WINF010",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0019",
+      "object": "OBJ-0036",
+      "rules": [
+        "BR-0063",
+        "BR-0064",
+        "BR-0075",
+        "BR-0057",
+        "BR-0093",
+        "BR-0138"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WINF010 (sin crawl); ruta: WMEN000 › 'Informes' → WINF010",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "full_spec",
+        "evidence": "Entrada propia del usuario",
+        "decided_by": "agent"
+      },
+      "notes": "Arrastra: PINF050, POCU050, PCOM054, ROCU090, RREC090, RRES095"
+    },
+    {
+      "screen": "SCR-0020",
+      "object": "OBJ-0037",
+      "rules": [],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WINF011 (sin crawl); ruta: WMEN000 › 'Informes' → WINF010 › 'Recaudacion' → RREC090 › 'regla/proceso' → WINF011",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WINF010",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0021",
+      "object": "OBJ-0039",
+      "rules": [
+        "BR-0066"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto TLOG001 (sin crawl); ruta: WMEN000 › 'MenuPar' → WMNU010 › opción configurada → TLOG001",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WMNU010",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0022",
+      "object": "OBJ-0040",
+      "rules": [
+        "BR-0067",
+        "BR-0068",
+        "BR-0146",
+        "BR-0058",
+        "BR-0059",
+        "BR-0060",
+        "BR-0061",
+        "BR-0062",
+        "BR-0125"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WMEN000 (sin crawl); ruta: WMEN000",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "full_spec",
+        "evidence": "Entrada propia del usuario",
+        "decided_by": "agent"
+      },
+      "notes": "Arrastra: PCOM055, PCOM056, PRES053"
+    },
+    {
+      "screen": "SCR-0023",
+      "object": "OBJ-0041",
+      "rules": [
+        "BR-0069"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto TMNU001 (sin crawl); ruta: WMEN000 › 'Opciones' → TMNU001",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WMNU010",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0024",
+      "object": "OBJ-0042",
+      "rules": [
+        "BR-0070"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WMNU010 (sin crawl); ruta: WMEN000 › 'MenuPar' → WMNU010",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "light_spec",
+        "evidence": "Entrada propia del usuario",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0025",
+      "object": "OBJ-0043",
+      "rules": [
+        "BR-0071"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto TNUM001 (sin crawl); ruta: WMEN000 › 'Numeradores' → TNUM001",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de TPAR001",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0026",
+      "object": "OBJ-0044",
+      "rules": [
+        "BR-0072"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WOCU010 (sin crawl); ruta: WMEN000 › 'Ocupacion' → WOCU010",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WINF010",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0027",
+      "object": "OBJ-0045",
+      "rules": [
+        "BR-0073",
+        "BR-0074"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WOCU011 (sin crawl); ruta: WMEN000 › 'Demanda' → WOCU011",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WINF010",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0028",
+      "object": "OBJ-0048",
+      "rules": [
+        "BR-0076",
+        "BR-0077",
+        "BR-0078",
+        "BR-0079",
+        "BR-0080",
+        "BR-0081",
+        "BR-0082",
+        "BR-0083",
+        "BR-0121",
+        "BR-0122",
+        "BR-0123"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WPAG010 (sin crawl); ruta: WMEN000 › 'Cobrar' → WPAG010",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "full_spec",
+        "evidence": "Entrada propia del usuario",
+        "decided_by": "agent"
+      },
+      "notes": "Arrastra: PPAG050, PPAG051, PRES051"
+    },
+    {
+      "screen": "SCR-0029",
+      "object": "OBJ-0049",
+      "rules": [
+        "BR-0084",
+        "BR-0085"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WPAG020 (sin crawl); ruta: WMEN000 › 'Pendientes' → WPAG020",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "light_spec",
+        "evidence": "Entrada propia del usuario",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0030",
+      "object": "OBJ-0052",
+      "rules": [
+        "BR-0086",
+        "BR-0087",
+        "BR-0088"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto TPAR001 (sin crawl); ruta: WMEN000 › 'Parametros' → TPAR001",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "light_spec",
+        "evidence": "Entrada propia del usuario",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0031",
+      "object": "OBJ-0053",
+      "rules": [
+        "BR-0091",
+        "BR-0092",
+        "BR-0089",
+        "BR-0090"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WREC010 (sin crawl); ruta: WMEN000 › 'Recaudacion' → WREC010",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WINF010",
+        "decided_by": "agent"
+      },
+      "notes": "Arrastra: PREC050"
+    },
+    {
+      "screen": "SCR-0032",
+      "object": "OBJ-0056",
+      "rules": [
+        "BR-0094",
+        "BR-0095",
+        "BR-0096",
+        "BR-0097",
+        "BR-0098",
+        "BR-0099",
+        "BR-0100",
+        "BR-0101",
+        "BR-0102",
+        "BR-0103",
+        "BR-0104",
+        "BR-0105",
+        "BR-0106",
+        "BR-0107",
+        "BR-0108",
+        "BR-0109",
+        "BR-0120",
+        "BR-0121",
+        "BR-0122",
+        "BR-0123",
+        "BR-0010",
+        "BR-0054",
+        "BR-0055"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto TRES001 (sin crawl); ruta: WMEN000 › 'NuevaReserva' → TRES001",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "full_spec",
+        "evidence": "Entrada propia del usuario",
+        "decided_by": "agent"
+      },
+      "notes": "Arrastra: PRES050, PRES051, PBLO050, PCOM050"
+    },
+    {
+      "screen": "SCR-0033",
+      "object": "OBJ-0057",
+      "rules": [
+        "BR-0110",
+        "BR-0111",
+        "BR-0112",
+        "BR-0113",
+        "BR-0114",
+        "BR-0126",
+        "BR-0127",
+        "BR-0128",
+        "BR-0010"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WRES010 (sin crawl); ruta: WMEN000 › 'Rapida' → WRES010",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "full_spec",
+        "evidence": "Entrada propia del usuario",
+        "decided_by": "agent"
+      },
+      "notes": "Arrastra: PRES054, PBLO050"
+    },
+    {
+      "screen": "SCR-0034",
+      "object": "OBJ-0058",
+      "rules": [
+        "BR-0115",
+        "BR-0133",
+        "BR-0134",
+        "BR-0135",
+        "BR-0137"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WRES020 (sin crawl); ruta: WMEN000 › 'VerReserva' → WRES020",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "full_spec",
+        "evidence": "Entrada propia del usuario",
+        "decided_by": "agent"
+      },
+      "notes": "Arrastra: PRES070, RRES091"
+    },
+    {
+      "screen": "SCR-0035",
+      "object": "OBJ-0059",
+      "rules": [
+        "BR-0116",
+        "BR-0117",
+        "BR-0118",
+        "BR-0125",
+        "BR-0136",
+        "BR-0138"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WRES030 (sin crawl); ruta: WMEN000 › 'Reservas' → WRES030",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "full_spec",
+        "evidence": "Entrada propia del usuario",
+        "decided_by": "agent"
+      },
+      "notes": "Arrastra: PRES053, PRES071, RRES095"
+    },
+    {
+      "screen": "SCR-0036",
+      "object": "OBJ-0060",
+      "rules": [
+        "BR-0119"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WRES031 (sin crawl); ruta: WMEN000 › 'DelDia' → WRES031",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "full_spec",
+        "evidence": "Entrada propia del usuario",
+        "decided_by": "agent"
+      },
+      "notes": "Arrastra: PRES055"
+    },
+    {
+      "screen": "SCR-0037",
+      "object": "OBJ-0068",
+      "rules": [
+        "BR-0129",
+        "BR-0130",
+        "BR-0131",
+        "BR-0132",
+        "BR-0056"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WRES061 (sin crawl); ruta: WMEN000 › 'CierreDia' → PRES060 › 'regla/proceso' → WRES061",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "full_spec",
+        "evidence": "Entrada propia del usuario",
+        "decided_by": "agent"
+      },
+      "notes": "Arrastra: PRES060, PCOM051"
+    },
+    {
+      "screen": "SCR-0038",
+      "object": "OBJ-0071",
+      "rules": [],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WRES090 (sin crawl); ruta: WMEN000 › 'NuevaReserva' → TRES001 › 'regla/proceso' → WRES090",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de TRES001",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0039",
+      "object": "OBJ-0074",
+      "rules": [
+        "BR-0139"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WRES101 (sin crawl); ruta: WMEN000 › 'Asistente' → WRES101",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "full_spec",
+        "evidence": "Entrada propia del usuario",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0040",
+      "object": "OBJ-0075",
+      "rules": [
+        "BR-0140",
+        "BR-0141"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WRES102 (sin crawl); ruta: WMEN000 › 'Asistente' → WRES101 › 'Siguiente' → WRES102",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WRES101",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0041",
+      "object": "OBJ-0076",
+      "rules": [
+        "BR-0142",
+        "BR-0143",
+        "BR-0126",
+        "BR-0127",
+        "BR-0128"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WRES103 (sin crawl); ruta: WMEN000 › 'Asistente' → WRES101 › 'Siguiente' → WRES102 › 'Siguiente' → WRES103",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WRES101",
+        "decided_by": "agent"
+      },
+      "notes": "Arrastra: PRES054"
+    },
+    {
+      "screen": "SCR-0042",
+      "object": "OBJ-0077",
+      "rules": [
+        "BR-0144"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto WRES104 (sin crawl); ruta: WMEN000 › 'Asistente' → WRES101 › 'Siguiente' → WRES102 › 'Siguiente' → WRES103 › 'Siguiente' → WRES104",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WRES101",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    },
+    {
+      "screen": "SCR-0043",
+      "object": "OBJ-0078",
+      "rules": [
+        "BR-0145"
+      ],
+      "status": "confirmed",
+      "confidence": {
+        "value": "exact",
+        "evidence": "Pantalla derivada del propio objeto TTMP001 (sin crawl); ruta: WMEN000 › 'MenuPar' → WMNU010 › opción configurada → TTMP001",
+        "decided_by": "agent"
+      },
+      "granularity": {
+        "value": "parent_step",
+        "evidence": "Se resuelve dentro de WMNU010",
+        "decided_by": "agent"
+      },
+      "notes": "—"
+    }
+  ],
+  "orphan_screens": [],
+  "orphan_objects": [
+    {
+      "object": "OBJ-0029",
+      "observed_trigger": "event",
+      "suggested_action": "Utilidad: se absorbe en el código nuevo"
+    },
+    {
+      "object": "OBJ-0030",
+      "observed_trigger": "event",
+      "suggested_action": "Utilidad: se absorbe en el código nuevo"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    env:
+      SA_PASSWORD: Prueba-${{ github.run_id }}-aA1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Start SQL Server
+        run: docker run -d --name sql -e ACCEPT_EULA=Y -e "MSSQL_SA_PASSWORD=$SA_PASSWORD" -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest
+      - name: Create canchas_test
+        shell: pwsh
+        run: |
+          foreach ($i in 1..30) {
+            docker exec sql /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P $env:SA_PASSWORD -Q "SELECT 1" *> $null
+            if ($LASTEXITCODE -eq 0) { break }
+            Start-Sleep 2
+          }
+          ./backend/db/test/create-test-db.ps1 -Server localhost -User sa -Password $env:SA_PASSWORD
+      - name: Test
+        run: dotnet test backend/Canchas.slnx
+        env:
+          CANCHAS_TEST_DB: Server=localhost;Database=canchas_test;User Id=sa;Password=${{ env.SA_PASSWORD }};TrustServerCertificate=true
+      - name: API contract is up to date
+        run: git diff --exit-code backend/openapi
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: API types are up to date
+        run: npm run api:types && git diff --exit-code src/lib/api-types.ts
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build

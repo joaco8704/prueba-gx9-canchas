@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://convert.ia/schemas/decisions.schema.json",
+  "title": "convert.ia — Typed decisions",
+  "description": "Canonical registry of the framework's decisions whose set of answers is known in advance. They used to be scattered in prose (crawl strategy, spec templates, skills); here they become an enum with evidence, origin and — when available — a calibrated score. HARD GATE: score never waives the gates that AGENTS.md requires from a human — triage `discard` (requires business users), environment identity (principle 6), destructive migration (principle 2 + .github/workflows/destructive-migration-gate.yml) and batch spec generation (scope reconfirmation on the spot). Whatever the number. Vendor-neutral: `decided_by` records the origin, and the contract holds the same with a human, heuristic, agent or model.",
+  "$defs": {
+    "base": {
+      "type": "object",
+      "required": ["value"],
+      "description": "Common shape of every typed decision. `score` is optional: absent means a decision without calibration (human or heuristic), not zero confidence.",
+      "properties": {
+        "value": {
+          "type": "string",
+          "description": "The decided value — restricted by the enum of each concrete def"
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Calibrated probability, when the origin provides one. Serves to ORDER the human checkpoint by uncertainty and to apply the artifact's threshold (see `confidence_threshold` in the matrix). Absent = no calibration."
+        },
+        "evidence": {
+          "type": "string",
+          "description": "What supports the decision — source excerpt, matched route, crawl observation. Never invent."
+        },
+        "decided_by": {
+          "type": "string",
+          "enum": ["human", "heuristic", "agent", "model"],
+          "description": "Origin of the decision. `heuristic` = deterministic project rule (score/weights); `agent` = LLM reading source/UI; `model` = dedicated typed classifier. Only `human` closes a hard gate."
+        }
+      }
+    },
+    "link_confidence": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "description": "Confidence of the screen↔object link in stage 3 of the crawl (see crawl-strategy.md). `exact` = route/URL matches the inventory object directly; `normalized` = matches after normalizing name/route; `ambiguous` = more than one plausible candidate; `not_found` = no candidate — becomes an orphan, not a weak link.",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": ["exact", "normalized", "ambiguous", "not_found"]
+        }
+      }
+    },
+    "granularity": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "description": "Stop criterion of the transitive closure (\"Granularity\" table in crawl-strategy.md). `full_spec` = first-line backlog parent screen; `light_spec` = satellite needed by the converter, without its own business UI; `parent_step` = wizard/modal/child — becomes a subsection or `dependencies` of the parent, never its own spec; `inventory_satellite` = reused utility (permission, log) — inventory only + mention in the parent's rules; `different_surface` = another product surface — STOP and ask the human about scope (hard gate, independent of score).",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": ["full_spec", "light_spec", "parent_step", "inventory_satellite", "different_surface"]
+        }
+      }
+    },
+    "triage": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "description": "Mirrors `triage` in the spec frontmatter (docs/specs/template.md). `discard` is a HARD GATE: requires validation with business users and evidence recorded in section 4 — agent and model only propose.",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": ["convert", "discard", "redesign"]
+        }
+      }
+    },
+    "rule_decision": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "description": "Mirrors the `Decision` column of section 6 of the spec, one per extracted business rule. `adjust` and `remove` imply a deliberate difference — which is only valid if listed in section 5 (principle 5 of AGENTS.md).",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": ["keep", "adjust", "remove"]
+        }
+      }
+    },
+    "divergence_classification": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "description": "Classification of new×legacy divergence in the characterization-tester. `listed_in_section5` is NOT a judgment — it is a deterministic lookup in section 5 of the spec; if it is not listed, it does not become `listed_in_section5` by any score. `bug` goes back to dev with a diff; `misextracted_rule` goes back to the source, which wins (principle 1).",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": ["listed_in_section5", "bug", "misextracted_rule"]
+        }
+      }
+    }
+  }
+}

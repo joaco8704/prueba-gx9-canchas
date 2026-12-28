@@ -1,0 +1,830 @@
+{
+  "system": "Turnos de canchas (GeneXus 9 Win)",
+  "captured_at": "2026-12-28T13:08:03.1784561Z",
+  "environment": {
+    "name": "instancia local canchas",
+    "identity_evidence": "El usuario indicó la instancia y la base el 2026-12-28. @@SERVERNAME = VKMNOTE-207JDEL\\SQLEXPRESS2008R2, DB_NAME() = canchas. El usuario confirmó que es la única base existente, así que se trata como producción; solo se hicieron lecturas de catálogo, configuración y conteos.",
+    "engine": "SQL Server 2008 R2 Express 10.50.4000, compatibilidad 100, Modern_Spanish_CI_AS, RCSI desactivado",
+    "capture_method": "Consultas de solo lectura a sys.* y conteos agregados"
+  },
+  "tables": [
+    {
+      "name": "BLO001",
+      "db_schema": "dbo",
+      "approx_rows": 11,
+      "columns": [
+        {
+          "name": "BloNro",
+          "type": "int",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "name": "CanCod",
+          "type": "smallint",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "BloFec",
+          "type": "datetime",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "BloHorDes",
+          "type": "char(5)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "BloHorHas",
+          "type": "char(5)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "BloMot",
+          "type": "smallint",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "BloObs",
+          "type": "char(200)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "BloUsu",
+          "type": "char(10)",
+          "nullable": false,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint_name": "IBLO0011",
+          "columns": [
+            "CanCod"
+          ],
+          "referenced_table": "CAN001",
+          "referenced_columns": [
+            "CanCod"
+          ],
+          "enforced_in_db": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "IBLO0011",
+          "columns": [
+            "CanCod"
+          ],
+          "unique": false
+        },
+        {
+          "name": "PK__BLO001__6C35059D164452B1",
+          "columns": [
+            "BloNro"
+          ],
+          "unique": true
+        }
+      ],
+      "triggers": [],
+      "observed_conventions": [
+        "Ninguna columna admite NULL y ninguna tiene default: cada INSERT debe informar todas las columnas"
+      ]
+    },
+    {
+      "name": "CAN001",
+      "db_schema": "dbo",
+      "approx_rows": 8,
+      "columns": [
+        {
+          "name": "CanCod",
+          "type": "smallint",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "name": "CanNom",
+          "type": "char(30)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "CanTip",
+          "type": "smallint",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "CanDsc",
+          "type": "char(100)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "CanPre",
+          "type": "money",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "CanDur",
+          "type": "smallint",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "CanEst",
+          "type": "char(1)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "CanFot",
+          "type": "char(100)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "CanFecAlt",
+          "type": "datetime",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "CanUsuAlt",
+          "type": "char(10)",
+          "nullable": false,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "PK__CAN001__70F2CD331A14E395",
+          "columns": [
+            "CanCod"
+          ],
+          "unique": true
+        }
+      ],
+      "triggers": [],
+      "observed_conventions": [
+        "Ninguna columna admite NULL y ninguna tiene default: cada INSERT debe informar todas las columnas"
+      ]
+    },
+    {
+      "name": "CLI001",
+      "db_schema": "dbo",
+      "approx_rows": 46,
+      "columns": [
+        {
+          "name": "CliCod",
+          "type": "int",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "name": "CliNom",
+          "type": "char(40)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "CliTel",
+          "type": "char(20)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "CliEma",
+          "type": "char(60)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "CliObs",
+          "type": "char(200)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "CliDeu",
+          "type": "money",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "CliFecUlt",
+          "type": "datetime",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "CliCanRes",
+          "type": "int",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "CliFecAlt",
+          "type": "datetime",
+          "nullable": false,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "PK__CLI001__880E120B1DE57479",
+          "columns": [
+            "CliCod"
+          ],
+          "unique": true
+        }
+      ],
+      "triggers": [],
+      "observed_conventions": [
+        "Ninguna columna admite NULL y ninguna tiene default: cada INSERT debe informar todas las columnas"
+      ]
+    },
+    {
+      "name": "INF001",
+      "db_schema": "dbo",
+      "approx_rows": 2,
+      "columns": [
+        {
+          "name": "InfCod",
+          "type": "smallint",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "name": "InfTit",
+          "type": "char(40)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "InfPgm",
+          "type": "char(20)",
+          "nullable": false,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "PK__INF001__321B45940AD2A005",
+          "columns": [
+            "InfCod"
+          ],
+          "unique": true
+        }
+      ],
+      "triggers": [],
+      "observed_conventions": [
+        "Ninguna columna admite NULL y ninguna tiene default: cada INSERT debe informar todas las columnas"
+      ]
+    },
+    {
+      "name": "LOG001",
+      "db_schema": "dbo",
+      "approx_rows": 4,
+      "columns": [
+        {
+          "name": "LogNro",
+          "type": "decimal(10,0)",
+          "nullable": false,
+          "primary_key": true,
+          "notes": "IDENTITY"
+        },
+        {
+          "name": "LogFec",
+          "type": "datetime",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "LogHor",
+          "type": "char(8)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "LogUsu",
+          "type": "char(10)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "LogPgm",
+          "type": "char(20)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "LogTxt",
+          "type": "char(250)",
+          "nullable": false,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "PK__LOG001__CEED855F0EA330E9",
+          "columns": [
+            "LogNro"
+          ],
+          "unique": true
+        }
+      ],
+      "triggers": [],
+      "observed_conventions": [
+        "Ninguna columna admite NULL y ninguna tiene default: cada INSERT debe informar todas las columnas"
+      ]
+    },
+    {
+      "name": "MNU001",
+      "db_schema": "dbo",
+      "approx_rows": 30,
+      "columns": [
+        {
+          "name": "MnuCod",
+          "type": "smallint",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "name": "MnuTit",
+          "type": "char(40)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "MnuPgm",
+          "type": "char(20)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "MnuOrd",
+          "type": "smallint",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "MnuEst",
+          "type": "char(1)",
+          "nullable": false,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "PK__MNU001__472BFACE07020F21",
+          "columns": [
+            "MnuCod"
+          ],
+          "unique": true
+        }
+      ],
+      "triggers": [],
+      "observed_conventions": [
+        "Ninguna columna admite NULL y ninguna tiene default: cada INSERT debe informar todas las columnas"
+      ]
+    },
+    {
+      "name": "NUM001",
+      "db_schema": "dbo",
+      "approx_rows": 4,
+      "columns": [
+        {
+          "name": "NumCod",
+          "type": "char(10)",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "name": "NumDsc",
+          "type": "char(30)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "NumUlt",
+          "type": "int",
+          "nullable": false,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "PK__NUM001__7DF505A87F60ED59",
+          "columns": [
+            "NumCod"
+          ],
+          "unique": true
+        }
+      ],
+      "triggers": [],
+      "observed_conventions": [
+        "Ninguna columna admite NULL y ninguna tiene default: cada INSERT debe informar todas las columnas"
+      ]
+    },
+    {
+      "name": "PAR001",
+      "db_schema": "dbo",
+      "approx_rows": 1,
+      "columns": [
+        {
+          "name": "ParCod",
+          "type": "smallint",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "name": "ParEmp",
+          "type": "char(40)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "ParHorApe",
+          "type": "char(5)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "ParHorCie",
+          "type": "char(5)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "ParDirExp",
+          "type": "char(100)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "ParDirRes",
+          "type": "char(100)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "ParPorSen",
+          "type": "smallint",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "ParCanMax",
+          "type": "smallint",
+          "nullable": false,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "PK__PAR001__6FD6302903317E3D",
+          "columns": [
+            "ParCod"
+          ],
+          "unique": true
+        }
+      ],
+      "triggers": [],
+      "observed_conventions": [
+        "Ninguna columna admite NULL y ninguna tiene default: cada INSERT debe informar todas las columnas"
+      ]
+    },
+    {
+      "name": "RES001",
+      "db_schema": "dbo",
+      "approx_rows": 2786,
+      "columns": [
+        {
+          "name": "ResNro",
+          "type": "int",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "name": "ResFec",
+          "type": "datetime",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "CanCod",
+          "type": "smallint",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "ResHorIni",
+          "type": "char(5)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "ResHorFin",
+          "type": "char(5)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "CliCod",
+          "type": "int",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "ResTel",
+          "type": "char(20)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "ResPre",
+          "type": "money",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "ResPag",
+          "type": "money",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "ResSal",
+          "type": "money",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "ResEst",
+          "type": "char(1)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "ResEstPag",
+          "type": "char(1)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "ResMotCan",
+          "type": "char(100)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "ResObs",
+          "type": "char(200)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "ResUsu",
+          "type": "char(10)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "ResFecAlt",
+          "type": "datetime",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "ResHorAlt",
+          "type": "char(8)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "ResFlg",
+          "type": "char(1)",
+          "nullable": false,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint_name": "IRES0011",
+          "columns": [
+            "CliCod"
+          ],
+          "referenced_table": "CLI001",
+          "referenced_columns": [
+            "CliCod"
+          ],
+          "enforced_in_db": true
+        },
+        {
+          "constraint_name": "IRES0012",
+          "columns": [
+            "CanCod"
+          ],
+          "referenced_table": "CAN001",
+          "referenced_columns": [
+            "CanCod"
+          ],
+          "enforced_in_db": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "IRES0011",
+          "columns": [
+            "CliCod"
+          ],
+          "unique": false
+        },
+        {
+          "name": "IRES0012",
+          "columns": [
+            "CanCod"
+          ],
+          "unique": false
+        },
+        {
+          "name": "PK__RES001__1C76BD2521B6055D",
+          "columns": [
+            "ResNro"
+          ],
+          "unique": true
+        }
+      ],
+      "triggers": [],
+      "observed_conventions": [
+        "Ninguna columna admite NULL y ninguna tiene default: cada INSERT debe informar todas las columnas"
+      ]
+    },
+    {
+      "name": "RES001PAGO",
+      "db_schema": "dbo",
+      "approx_rows": 3269,
+      "columns": [
+        {
+          "name": "ResNro",
+          "type": "int",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "name": "PagLin",
+          "type": "smallint",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "name": "PagFec",
+          "type": "datetime",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "PagImp",
+          "type": "money",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "PagMed",
+          "type": "smallint",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "PagObs",
+          "type": "char(100)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "PagAnu",
+          "type": "char(1)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "PagUsu",
+          "type": "char(10)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "PagFecAnu",
+          "type": "datetime",
+          "nullable": false,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint_name": "IRES001PAGO1",
+          "columns": [
+            "ResNro"
+          ],
+          "referenced_table": "RES001",
+          "referenced_columns": [
+            "ResNro"
+          ],
+          "enforced_in_db": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PK__RES001PA__904B499425869641",
+          "columns": [
+            "ResNro",
+            "PagLin"
+          ],
+          "unique": true
+        }
+      ],
+      "triggers": [],
+      "observed_conventions": [
+        "Ninguna columna admite NULL y ninguna tiene default: cada INSERT debe informar todas las columnas"
+      ]
+    },
+    {
+      "name": "TMP001",
+      "db_schema": "dbo",
+      "approx_rows": 2785,
+      "columns": [
+        {
+          "name": "TmpUsu",
+          "type": "char(10)",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "name": "TmpLin",
+          "type": "int",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "name": "TmpTxt1",
+          "type": "char(40)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "TmpTxt2",
+          "type": "char(40)",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "TmpNum1",
+          "type": "money",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "TmpNum2",
+          "type": "money",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "name": "TmpNum3",
+          "type": "money",
+          "nullable": false,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "PK__TMP001__D93E23871273C1CD",
+          "columns": [
+            "TmpUsu",
+            "TmpLin"
+          ],
+          "unique": true
+        }
+      ],
+      "triggers": [],
+      "observed_conventions": [
+        "Ninguna columna admite NULL y ninguna tiene default: cada INSERT debe informar todas las columnas"
+      ]
+    }
+  ]
+}

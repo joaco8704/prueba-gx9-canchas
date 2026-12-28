@@ -1,0 +1,658 @@
+{
+  "system": "Turnos de canchas (GeneXus 9, .NET Win, KB C:\\KBs\\GeneXus9\\EstimadorMigrador2027, Model2)",
+  "captured_at": "2026-12-28T13:13:15.393Z",
+  "environment": "source-derived",
+  "$comment": "NO es un catálogo de crawl: la aplicación es GeneXus 9 Win y no hay ambiente navegable. Hay una pantalla por transacción y work panel. 'environment' queda fuera del enum del schema a propósito. fields/actions vacíos: sin evidencia de UI no se inventa ui_label.",
+  "screens": [
+    {
+      "id": "SCR-0001",
+      "route": "WMEN000 › 'Bloqueos' → WBLO010 › 'Nuevo' → TBLO001",
+      "title": "Bloqueos de canchas",
+      "likely_program": "TBLO001 (OBJ-0001)",
+      "fields": [],
+      "actions": [],
+      "edges": [
+        {
+          "to": "SCR-0008",
+          "trigger": "regla/proceso"
+        },
+        {
+          "to": "SCR-0003",
+          "trigger": "regla/proceso"
+        }
+      ]
+    },
+    {
+      "id": "SCR-0002",
+      "route": "WMEN000 › 'Bloqueos' → WBLO010",
+      "title": "Bloqueos de canchas",
+      "likely_program": "WBLO010 (OBJ-0002)",
+      "fields": [],
+      "actions": [],
+      "edges": [
+        {
+          "to": "SCR-0001",
+          "trigger": "Nuevo"
+        }
+      ]
+    },
+    {
+      "id": "SCR-0003",
+      "route": "WMEN000 › 'Bloqueos' → WBLO010 › 'Nuevo' → TBLO001 › 'regla/proceso' → WBLO020",
+      "title": "Reservas afectadas por el bloqueo",
+      "likely_program": "WBLO020 (OBJ-0003)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0004",
+      "route": "WMEN000 › 'Bloqueos' → WBLO010 › 'Reubicar' → PBLO060 › 'regla/proceso' → WBLO061",
+      "title": "Reserva afectada por un bloqueo",
+      "likely_program": "WBLO061 (OBJ-0007)",
+      "fields": [],
+      "actions": [],
+      "edges": [
+        {
+          "to": "SCR-0008",
+          "trigger": "BuscarCancha"
+        }
+      ]
+    },
+    {
+      "id": "SCR-0005",
+      "route": "WMEN000 › 'Calendario' → WCAL010",
+      "title": "Calendario de turnos (diario)",
+      "likely_program": "WCAL010 (OBJ-0008)",
+      "fields": [],
+      "actions": [],
+      "edges": [
+        {
+          "to": "SCR-0032",
+          "trigger": "Reservar"
+        },
+        {
+          "to": "SCR-0034",
+          "trigger": "VerTurno"
+        },
+        {
+          "to": "SCR-0001",
+          "trigger": "Bloquear"
+        },
+        {
+          "to": "SCR-0006",
+          "trigger": "Semana"
+        }
+      ]
+    },
+    {
+      "id": "SCR-0006",
+      "route": "WMEN000 › 'Semanal' → WCAL020",
+      "title": "Calendario de turnos (semanal)",
+      "likely_program": "WCAL020 (OBJ-0009)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0007",
+      "route": "WMEN000 › 'Canchas' → WCAN030 › 'Ficha' → TCAN001",
+      "title": "Canchas",
+      "likely_program": "TCAN001 (OBJ-0010)",
+      "fields": [],
+      "actions": [],
+      "edges": [
+        {
+          "to": "SCR-0009",
+          "trigger": "regla/proceso"
+        },
+        {
+          "to": "SCR-0035",
+          "trigger": "VerReservas"
+        }
+      ]
+    },
+    {
+      "id": "SCR-0008",
+      "route": "WMEN000 › 'NuevaReserva' → TRES001 › 'regla/proceso' → WCAN010",
+      "title": "Seleccionar cancha",
+      "likely_program": "WCAN010 (OBJ-0011)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0009",
+      "route": "WMEN000 › 'Canchas' → WCAN030 › 'Ficha' → TCAN001 › 'regla/proceso' → WCAN020",
+      "title": "Actualizar precio de reservas futuras",
+      "likely_program": "WCAN020 (OBJ-0012)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0010",
+      "route": "WMEN000 › 'Canchas' → WCAN030",
+      "title": "Canchas",
+      "likely_program": "WCAN030 (OBJ-0013)",
+      "fields": [],
+      "actions": [],
+      "edges": [
+        {
+          "to": "SCR-0007",
+          "trigger": "Ficha"
+        },
+        {
+          "to": "SCR-0035",
+          "trigger": "Reservas"
+        }
+      ]
+    },
+    {
+      "id": "SCR-0011",
+      "route": "WMEN000 › 'Aumento' → PCAN050 › 'regla/proceso' → WCAN051",
+      "title": "Aumento de precios",
+      "likely_program": "WCAN051 (OBJ-0015)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0012",
+      "route": "WMEN000 › 'Caja' → PCIE050 › 'regla/proceso' → WCIE051",
+      "title": "Cierre de caja - efectivo contado",
+      "likely_program": "WCIE051 (OBJ-0018)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0013",
+      "route": "WMEN000 › 'Clientes' → WCLI020 › 'Nuevo' → TCLI001",
+      "title": "Clientes",
+      "likely_program": "TCLI001 (OBJ-0019)",
+      "fields": [],
+      "actions": [],
+      "edges": [
+        {
+          "to": "SCR-0016",
+          "trigger": "Historial"
+        }
+      ]
+    },
+    {
+      "id": "SCR-0014",
+      "route": "WMEN000 › 'NuevaReserva' → TRES001 › 'regla/proceso' → WCLI010",
+      "title": "Seleccionar cliente",
+      "likely_program": "WCLI010 (OBJ-0020)",
+      "fields": [],
+      "actions": [],
+      "edges": [
+        {
+          "to": "SCR-0013",
+          "trigger": "Nuevo"
+        }
+      ]
+    },
+    {
+      "id": "SCR-0015",
+      "route": "WMEN000 › 'Clientes' → WCLI020",
+      "title": "Clientes",
+      "likely_program": "WCLI020 (OBJ-0021)",
+      "fields": [],
+      "actions": [],
+      "edges": [
+        {
+          "to": "SCR-0013",
+          "trigger": "Nuevo"
+        },
+        {
+          "to": "SCR-0013",
+          "trigger": "Modificar"
+        },
+        {
+          "to": "SCR-0016",
+          "trigger": "Historial"
+        }
+      ]
+    },
+    {
+      "id": "SCR-0016",
+      "route": "WMEN000 › 'Clientes' → WCLI020 › 'Historial' → WCLI030",
+      "title": "Historial de reservas del cliente",
+      "likely_program": "WCLI030 (OBJ-0022)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0017",
+      "route": "WMEN000 › 'Aumento' → PCAN050 › 'regla/proceso' → WCOM090",
+      "title": "Confirmar operación",
+      "likely_program": "WCOM090 (OBJ-0034)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0018",
+      "route": "WMEN000 › 'InfPar' → TINF001",
+      "title": "Informes parametrizados",
+      "likely_program": "TINF001 (OBJ-0035)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0019",
+      "route": "WMEN000 › 'Informes' → WINF010",
+      "title": "Informes",
+      "likely_program": "WINF010 (OBJ-0036)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0020",
+      "route": "WMEN000 › 'Informes' → WINF010 › 'Recaudacion' → RREC090 › 'regla/proceso' → WINF011",
+      "title": "Pedir período",
+      "likely_program": "WINF011 (OBJ-0037)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0021",
+      "route": "WMEN000 › 'MenuPar' → WMNU010 › opción configurada → TLOG001",
+      "title": "Log de operaciones",
+      "likely_program": "TLOG001 (OBJ-0039)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0022",
+      "route": "WMEN000",
+      "title": "Turnos de canchas - Principal",
+      "likely_program": "WMEN000 (OBJ-0040)",
+      "fields": [],
+      "actions": [],
+      "edges": [
+        {
+          "to": "SCR-0034",
+          "trigger": "VerReserva"
+        },
+        {
+          "to": "SCR-0028",
+          "trigger": "Cobrar"
+        },
+        {
+          "to": "SCR-0005",
+          "trigger": "Calendario"
+        },
+        {
+          "to": "SCR-0006",
+          "trigger": "Semanal"
+        },
+        {
+          "to": "SCR-0019",
+          "trigger": "Informes"
+        },
+        {
+          "to": "SCR-0015",
+          "trigger": "Clientes"
+        },
+        {
+          "to": "SCR-0010",
+          "trigger": "Canchas"
+        },
+        {
+          "to": "SCR-0002",
+          "trigger": "Bloqueos"
+        },
+        {
+          "to": "SCR-0035",
+          "trigger": "Reservas"
+        },
+        {
+          "to": "SCR-0036",
+          "trigger": "DelDia"
+        },
+        {
+          "to": "SCR-0029",
+          "trigger": "Pendientes"
+        },
+        {
+          "to": "SCR-0026",
+          "trigger": "Ocupacion"
+        },
+        {
+          "to": "SCR-0027",
+          "trigger": "Demanda"
+        },
+        {
+          "to": "SCR-0031",
+          "trigger": "Recaudacion"
+        },
+        {
+          "to": "SCR-0024",
+          "trigger": "MenuPar"
+        },
+        {
+          "to": "SCR-0030",
+          "trigger": "Parametros"
+        },
+        {
+          "to": "SCR-0025",
+          "trigger": "Numeradores"
+        },
+        {
+          "to": "SCR-0023",
+          "trigger": "Opciones"
+        },
+        {
+          "to": "SCR-0018",
+          "trigger": "InfPar"
+        },
+        {
+          "to": "SCR-0032",
+          "trigger": "NuevaReserva"
+        },
+        {
+          "to": "SCR-0033",
+          "trigger": "Rapida"
+        },
+        {
+          "to": "SCR-0039",
+          "trigger": "Asistente"
+        }
+      ]
+    },
+    {
+      "id": "SCR-0023",
+      "route": "WMEN000 › 'Opciones' → TMNU001",
+      "title": "Opciones del menú parametrizable",
+      "likely_program": "TMNU001 (OBJ-0041)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0024",
+      "route": "WMEN000 › 'MenuPar' → WMNU010",
+      "title": "Menú parametrizable",
+      "likely_program": "WMNU010 (OBJ-0042)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0025",
+      "route": "WMEN000 › 'Numeradores' → TNUM001",
+      "title": "Numeradores",
+      "likely_program": "TNUM001 (OBJ-0043)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0026",
+      "route": "WMEN000 › 'Ocupacion' → WOCU010",
+      "title": "Ocupación por cancha",
+      "likely_program": "WOCU010 (OBJ-0044)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0027",
+      "route": "WMEN000 › 'Demanda' → WOCU011",
+      "title": "Horarios y días de mayor demanda",
+      "likely_program": "WOCU011 (OBJ-0045)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0028",
+      "route": "WMEN000 › 'Cobrar' → WPAG010",
+      "title": "Pagos de la reserva",
+      "likely_program": "WPAG010 (OBJ-0048)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0029",
+      "route": "WMEN000 › 'Pendientes' → WPAG020",
+      "title": "Reservas pendientes de cobro",
+      "likely_program": "WPAG020 (OBJ-0049)",
+      "fields": [],
+      "actions": [],
+      "edges": [
+        {
+          "to": "SCR-0028",
+          "trigger": "Cobrar"
+        },
+        {
+          "to": "SCR-0034",
+          "trigger": "Detalle"
+        }
+      ]
+    },
+    {
+      "id": "SCR-0030",
+      "route": "WMEN000 › 'Parametros' → TPAR001",
+      "title": "Parámetros generales",
+      "likely_program": "TPAR001 (OBJ-0052)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0031",
+      "route": "WMEN000 › 'Recaudacion' → WREC010",
+      "title": "Recaudación",
+      "likely_program": "WREC010 (OBJ-0053)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0032",
+      "route": "WMEN000 › 'NuevaReserva' → TRES001",
+      "title": "Reservas",
+      "likely_program": "TRES001 (OBJ-0056)",
+      "fields": [],
+      "actions": [],
+      "edges": [
+        {
+          "to": "SCR-0014",
+          "trigger": "regla/proceso"
+        },
+        {
+          "to": "SCR-0008",
+          "trigger": "regla/proceso"
+        },
+        {
+          "to": "SCR-0038",
+          "trigger": "regla/proceso"
+        },
+        {
+          "to": "SCR-0005",
+          "trigger": "Disponibilidad"
+        },
+        {
+          "to": "SCR-0028",
+          "trigger": "Cobrar"
+        }
+      ]
+    },
+    {
+      "id": "SCR-0033",
+      "route": "WMEN000 › 'Rapida' → WRES010",
+      "title": "Reserva rápida",
+      "likely_program": "WRES010 (OBJ-0057)",
+      "fields": [],
+      "actions": [],
+      "edges": [
+        {
+          "to": "SCR-0008",
+          "trigger": "BuscarCancha"
+        },
+        {
+          "to": "SCR-0014",
+          "trigger": "BuscarCliente"
+        },
+        {
+          "to": "SCR-0013",
+          "trigger": "NuevoCliente"
+        }
+      ]
+    },
+    {
+      "id": "SCR-0034",
+      "route": "WMEN000 › 'VerReserva' → WRES020",
+      "title": "Detalle de la reserva",
+      "likely_program": "WRES020 (OBJ-0058)",
+      "fields": [],
+      "actions": [],
+      "edges": [
+        {
+          "to": "SCR-0028",
+          "trigger": "Cobrar"
+        },
+        {
+          "to": "SCR-0032",
+          "trigger": "Modificar"
+        }
+      ]
+    },
+    {
+      "id": "SCR-0035",
+      "route": "WMEN000 › 'Reservas' → WRES030",
+      "title": "Reservas",
+      "likely_program": "WRES030 (OBJ-0059)",
+      "fields": [],
+      "actions": [],
+      "edges": [
+        {
+          "to": "SCR-0034",
+          "trigger": "Detalle"
+        },
+        {
+          "to": "SCR-0032",
+          "trigger": "Modificar"
+        },
+        {
+          "to": "SCR-0028",
+          "trigger": "Cobrar"
+        }
+      ]
+    },
+    {
+      "id": "SCR-0036",
+      "route": "WMEN000 › 'DelDia' → WRES031",
+      "title": "Reservas del día",
+      "likely_program": "WRES031 (OBJ-0060)",
+      "fields": [],
+      "actions": [],
+      "edges": [
+        {
+          "to": "SCR-0028",
+          "trigger": "Cobrar"
+        },
+        {
+          "to": "SCR-0034",
+          "trigger": "Detalle"
+        }
+      ]
+    },
+    {
+      "id": "SCR-0037",
+      "route": "WMEN000 › 'CierreDia' → PRES060 › 'regla/proceso' → WRES061",
+      "title": "Cierre diario - decisión sobre la reserva",
+      "likely_program": "WRES061 (OBJ-0068)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0038",
+      "route": "WMEN000 › 'NuevaReserva' → TRES001 › 'regla/proceso' → WRES090",
+      "title": "Motivo de cancelación",
+      "likely_program": "WRES090 (OBJ-0071)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0039",
+      "route": "WMEN000 › 'Asistente' → WRES101",
+      "title": "Asistente de reserva - Paso 1: fecha y cancha",
+      "likely_program": "WRES101 (OBJ-0074)",
+      "fields": [],
+      "actions": [],
+      "edges": [
+        {
+          "to": "SCR-0008",
+          "trigger": "BuscarCancha"
+        },
+        {
+          "to": "SCR-0040",
+          "trigger": "Siguiente"
+        }
+      ]
+    },
+    {
+      "id": "SCR-0040",
+      "route": "WMEN000 › 'Asistente' → WRES101 › 'Siguiente' → WRES102",
+      "title": "Asistente de reserva - Paso 2: horario y cliente",
+      "likely_program": "WRES102 (OBJ-0075)",
+      "fields": [],
+      "actions": [],
+      "edges": [
+        {
+          "to": "SCR-0014",
+          "trigger": "BuscarCliente"
+        },
+        {
+          "to": "SCR-0041",
+          "trigger": "Siguiente"
+        }
+      ]
+    },
+    {
+      "id": "SCR-0041",
+      "route": "WMEN000 › 'Asistente' → WRES101 › 'Siguiente' → WRES102 › 'Siguiente' → WRES103",
+      "title": "Asistente de reserva - Paso 3: precio y seña",
+      "likely_program": "WRES103 (OBJ-0076)",
+      "fields": [],
+      "actions": [],
+      "edges": [
+        {
+          "to": "SCR-0042",
+          "trigger": "Siguiente"
+        }
+      ]
+    },
+    {
+      "id": "SCR-0042",
+      "route": "WMEN000 › 'Asistente' → WRES101 › 'Siguiente' → WRES102 › 'Siguiente' → WRES103 › 'Siguiente' → WRES104",
+      "title": "Asistente de reserva - Paso 4: confirmar",
+      "likely_program": "WRES104 (OBJ-0077)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    },
+    {
+      "id": "SCR-0043",
+      "route": "WMEN000 › 'MenuPar' → WMNU010 › opción configurada → TTMP001",
+      "title": "Tabla temporal de informes",
+      "likely_program": "TTMP001 (OBJ-0078)",
+      "fields": [],
+      "actions": [],
+      "edges": []
+    }
+  ]
+}

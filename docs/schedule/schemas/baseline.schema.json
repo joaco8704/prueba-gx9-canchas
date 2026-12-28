@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "convert.ia — Schedule and budget baseline",
+  "type": "object",
+  "required": ["project", "generated_at", "items"],
+  "properties": {
+    "project": { "type": "string" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "currency": { "type": "string", "default": "BRL" },
+    "hourly_rate": { "type": "number", "description": "used to convert hours into budget" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["spec_id", "complexity", "estimate_h"],
+        "properties": {
+          "spec_id": { "type": "string", "description": "e.g.: CONV-0000, references the spec id" },
+          "complexity": {
+            "type": "object",
+            "properties": {
+              "screen": { "type": "string", "enum": ["low", "medium", "high"] },
+              "business": { "type": "string", "enum": ["low", "medium", "high"] },
+              "data": { "type": "string", "enum": ["low", "medium", "high"] }
+            }
+          },
+          "estimate_h": { "type": "number" },
+          "estimate_source": {
+            "type": "string",
+            "enum": ["reference-table", "manual-adjustment"],
+            "description": "if manual-adjustment, justify in notes"
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "properties": {
+        "dev_hours": { "type": "number" },
+        "qa_hours": { "type": "number" },
+        "estimated_sprints": { "type": "number" },
+        "budget": { "type": "number" }
+      }
+    }
+  }
+}

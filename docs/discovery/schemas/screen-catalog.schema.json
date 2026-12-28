@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "convert.ia — Screen catalog",
+  "type": "object",
+  "required": ["system", "captured_at", "environment", "screens"],
+  "properties": {
+    "system": { "type": "string" },
+    "captured_at": { "type": "string", "format": "date-time" },
+    "environment": {
+      "type": "string",
+      "enum": ["staging", "snapshot"],
+      "description": "Never 'production' — clicks on forms become real INSERTs."
+    },
+    "design_system": {
+      "type": "object",
+      "description": "Dry template: visual tokens extracted from navigating the LEGACY (colors, typography, recurring components) — what exists today, not the target. The modernized design (the conversion's destination) is referenced separately, in the spec's `design_system_ref` frontmatter (docs/specs/template.md).",
+      "properties": {
+        "tokens": { "type": "object" },
+        "recurring_components": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "screens": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/screen" }
+    }
+  },
+  "$defs": {
+    "field": {
+      "type": "object",
+      "required": ["name", "type"],
+      "description": "Field or grid column observed in the UI. Grid columns: record as a fields item with type `grid_column` (and a name that identifies the column). In a rich catalog (stage 4), `ui_label` is required — literal text seen in the UI; never invent. Optional `source_name` matches `controls[].name` in the inventory.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Stable identifier of the field in the capture (e.g.: customer_id, grid_items.quantity)"
+        },
+        "type": {
+          "type": "string",
+          "description": "Observed type (integer, date, text, combo, …) or `grid_column` when the item is a grid/table column"
+        },
+        "ui_label": {
+          "type": "string",
+          "description": "Label visible in the UI at crawl time — required in a rich catalog (stage 4); never invent"
+        },
+        "source_name": {
+          "type": "string",
+          "description": "Optional: technical name of the control in the source (aligns with source-inventory controls[].name)"
+        },
+        "required": { "type": "boolean" },
+        "visible_rule": { "type": "string", "description": "validation observed in the UI, e.g.: mask, range" }
+      }
+    },
+    "action": {
+      "type": "object",
+      "required": ["name", "type"],
+      "description": "Action observed in the UI. In a rich catalog (stage 4), `ui_label` is required — literal text of the button/link; never invent. Optional `source_name`.",
+      "properties": {
+        "name": { "type": "string", "description": "Stable identifier of the action in the capture" },
+        "type": { "type": "string", "enum": ["navigation", "write", "read", "export"] },
+        "ui_label": {
+          "type": "string",
+          "description": "Visible text of the button/link in the UI — required in a rich catalog (stage 4); never invent"
+        },
+        "source_name": {
+          "type": "string",
+          "description": "Optional: technical name of the control/event in the source"
+        },
+        "target": { "type": "string", "description": "id of the target screen, if type=navigation" }
+      }
+    },
+    "screen": {
+      "type": "object",
+      "required": ["id", "route", "title", "fields", "actions", "edges"],
+      "properties": {
+        "id": { "type": "string", "description": "e.g.: SCR-0001" },
+        "route": { "type": "string" },
+        "title": { "type": "string" },
+        "likely_program": {
+          "type": "string",
+          "description": "Legacy object/source that probably serves this screen — a hypothesis to confirm in the cross-reference, not an obligation."
+        },
+        "screenshot": { "type": "string", "description": "path/URL of the visual capture" },
+        "fields": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/field" }
+        },
+        "actions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/action" }
+        },
+        "edges": {
+          "type": "array",
+          "description": "Navigation graph: where this screen leads.",
+          "items": {
+            "type": "object",
+            "required": ["to", "trigger"],
+            "properties": {
+              "to": { "type": "string", "description": "id of the target screen" },
+              "trigger": { "type": "string", "description": "action/event that triggers the transition" }
+            }
+          }
+        },
+        "replay_cases": {
+          "type": "array",
+          "description": "Optional/exception: live capture on the legacy (input → legacy_output). The default testing path is extracted rule → new system; do not invent legacy_output. Only fill in on human request and with a non-production environment proven in the UI.",
+          "items": {
+            "type": "object",
+            "required": ["id", "input", "legacy_output"],
+            "properties": {
+              "id": { "type": "string", "description": "e.g.: TC-SCR-0001-01" },
+              "input": { "type": "object", "description": "submitted values, by field name" },
+              "legacy_output": { "type": "object", "description": "resulting state: next screen, message, persisted data" },
+              "captured_at": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
